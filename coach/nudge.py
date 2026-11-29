@@ -323,8 +323,8 @@ def candidates(place, home, lesson=None, rematch=None, prog=None, games=None, pl
 
 
 
-STORY = ("rank", "memory", "story", "history")  # the club's own moments: before the day's other things, one a day
-TOLD = ("memory", "story", "history")  # said once ever: remembered when said, not when opened
+STORY = ("rank", "memory", "story", "history", "echo")  # the club's own moments: before the day's other things, one a day
+TOLD = ("memory", "story", "history", "echo")  # said once ever: remembered when said, not when opened
 
 
 def _club(out, add, home, games, player, prog, day, m):

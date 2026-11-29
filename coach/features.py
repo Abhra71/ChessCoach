@@ -18,9 +18,9 @@ data file is mapped here. coach/nudge.py reads it to know whose voice a suggesti
 FEATURES = [
     # the clubhouse
     {"id": "home", "name": "Home", "page": "home", "coach": "maya", "always": True,
-     "moments": ["memory", "story", "history"],  # the coaches' memories, the club's moments, on this day (3.3, 3.5)
+     "moments": ["memory", "story", "history", "echo"],  # memories, club moments, on this day, master-game echoes
      "story": "The clubhouse: the coaches greet you and show your week",
-     "data": ["player.txt", "patterns.json", "games-*.json"]},
+     "data": ["player.txt", "patterns.json", "games-*.json", "echoes.json"]},
     {"id": "ask", "name": "Ask the coach (typed or out loud)", "page": "home", "coach": "maya", "always": True,
      "tour": ["ask", "talk"],
      "story": "Like asking your coach after a lesson",

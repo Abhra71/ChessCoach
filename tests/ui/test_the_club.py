@@ -105,22 +105,15 @@ def test_underlining_settles_and_never_loops(app, browser):
         page.close()
 
 
-def test_a_club_moment_comes_on_the_club_card(app, browser):
-    """Step 4 (29 Nov, owner: "the storyline is not felt"): a new chess word, a memory, a story moment, on this day or a
-    new rank comes up on the Knight Club's own card, with the crest, instead of hiding in the coach box."""
+def test_a_new_chess_word_comes_in_the_coach_box_not_a_card(app, browser):
+    """Owner, 29 Nov: no pop-up for a chess word, the coach says it and the hover explains it."""
     (app / "data" / "words.json").write_text("{}")  # a word to introduce today
     page, errors = _page(browser)
     try:
         page.goto(f"{URL}/app#/train", wait_until="networkidle", timeout=30_000)
-        card = page.locator(".club-card")
-        card.wait_for(timeout=20_000)
-        text = card.inner_text()
-        assert "A CHESS WORD" in text.upper() and "A chess word for you" in text
-        assert card.locator(".crest").count() == 1
-        assert "Couldn't load this screen" not in page.inner_text("#page")  # the page under it is fine
-        card.locator(".club-x").click()
-        page.wait_for_timeout(500)
-        assert page.locator(".club-card").count() == 0
+        page.wait_for_function("document.body.innerText.includes('A chess word for you')", timeout=20_000)
+        assert page.locator(".club-card, .kcb").count() == 0
+        assert "Couldn't load this screen" not in page.inner_text("#page")
         assert not errors, errors
     finally:
         page.close()

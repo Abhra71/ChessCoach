@@ -200,6 +200,13 @@ def candidates(home, games, player, day, nudges):
             days = {e["day"] for e in practice._first_each_day()}
             memory("maya-practised", end.isoformat() in days or (end - datetime.timedelta(days=1)).isoformat() in days)
         memory("viktor-notebook", len(mine) >= 30)
+        if fresh and mine:  # the newest game against the masters' games (coach/echo.py): Maya tells it once
+            from coach import echo
+            e = echo.of(mine[0]["url"])
+            eid = f"echo-{insights.game_id(mine[0]['url'])}"
+            if e and eid not in t:
+                them = (mine[0]["black"] if mine[0]["white"]["username"].lower() == player else mine[0]["white"])["username"]
+                out.append(("echo", eid, "maya", echo.line(e, them), None, None))
     return out
 
 

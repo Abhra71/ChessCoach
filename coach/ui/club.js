@@ -158,7 +158,6 @@ function clubCard({ kind, coach, lines, actions = [], onClose }) {
 const CLUB_KINDS = ["memory", "story", "history", "rank"];
 function clubMoment(r) {
   if (!r) return null;
-  if (r.word) return { kind: "word", coach: r.coach, lines: [r.lines[0]], actions: [] };
   const p = r.point;
   if (p && CLUB_KINDS.includes(p.kind)) return { kind: p.kind, coach: p.voice || r.coach, lines: [p.line], actions: r.actions || [] };
   return null;

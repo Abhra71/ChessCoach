@@ -1447,6 +1447,8 @@ def update_once():
         STATE.update(phase="ready", no_games=True, last_update=time.strftime("%Y-%m-%d %H:%M"))
         return 0, False
     STATE["no_games"] = False
+    from coach import echo, insights  # the newest games against the masters database, in the background (never in the way)
+    threading.Thread(target=lambda: echo.look_up(insights._games()), daemon=True).start()
     today = time.strftime("%Y-%m-%d")
     STATE["phase"] = "building your pages"
     if checked or first:
