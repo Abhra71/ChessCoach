@@ -316,22 +316,46 @@ Beats the app can find in your games, with example lines:
 
 ---
 
-## 13. Getting to know you (the player's introduction)
+## 13. Getting to know you (all the time, never pressure)
 
-In the first week, one light question a day from a coach, answered with a tap (or skipped). Kept only on this PC, used
-in later lines.
+The coaches keep getting to know the player for as long as they play (owner, 29 Nov): more questions at first, fewer
+with time, always sensible, always skippable. Answers are kept only on this PC.
 
+**How often:**
+| When | How many questions |
+|---|---|
+| First week | one a day |
+| Weeks 2 to 4 | one a week |
+| After the first month | about one a month, when something in the games gives a reason |
+
+**How they're asked:** one question at a time in the coach box, with two or three quick taps *and* a small box to
+type your own answer. "Not now" is always there, and a skipped question doesn't come back for a month. A question is
+never asked during or right before a game, never twice the same day, and never after a loss (bad mood, bad time).
+
+**Typed answers without AI:** the app doesn't need to "understand" a typed answer. It keeps your words and gives them
+back as they are ("You told me your goal was: beat my brother by summer. Three wins in a row against him this week.").
+Where the app must act on an answer, the question has taps (a time control, White or Black). If the player has added
+an AI key, the coach may also answer a typed reply in one friendly line; without one, a fixed "Noted." is enough.
+
+**First week (one a day):**
 | Day | Coach | Question | Used for |
 |---|---|---|---|
 | 1 | Maya | What should we call you? (your chess.com name by default) | every greeting |
-| 2 | Viktor | Why do you play: for fun, to get better, to beat someone in particular? | tone of the advice |
+| 2 | Viktor | Why do you play: for fun, to get better, to beat someone in particular? | the tone of the advice |
 | 3 | Maya | Your favourite time control: bullet, blitz, rapid, daily? | which games the stories pick |
-| 4 | Viktor | A player you admire? (a list of famous players, or "not yet") | "You said you love Tal: your sacrifice today was his kind." |
+| 4 | Viktor | A player you admire? (famous players to tap, or type one, or "not yet") | "You said you love Tal: your sacrifice today was his kind." |
 | 5 | Maya | White or Black: which do you enjoy more? | opening stories |
 | 6 | Viktor | A goal: a rating, a title, beating a friend? | seasons and milestones |
 | 7 | Maya | When do you usually play: mornings, evenings, late night? | when the coaches say hello, and a gentle "it's late" |
 
----
+**Later (each with a reason from the games, a sample of the pool):**
+- After a new opening appears 5 times: "You've started playing the Scandinavian. What made you pick it?"
+- After a big win: "What were you thinking when you saw that move?" (kept for the Journal, next to the game)
+- After a month: "Is the goal you gave me still the goal?"
+- After a long break: "Welcome back. Anything changed, a new goal maybe?"
+- When a rival appears: "Who's {opp} to you: a friend, a stranger, a nemesis?"
+- On a season's end: "Which game this month are you proudest of?"
+- After a year: "A year in the club. What should we work on in year two?"
 
 ## 14. The Club Journal (a page to read everything, any time)
 
