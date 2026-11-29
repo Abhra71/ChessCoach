@@ -5,8 +5,8 @@ PGN = """[Event "x"]
 1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. O-O Nf6 5. d3 d6 1-0"""
 
 
-def game(url, result="win", cp=0):
-    return {"url": url, "white": {"username": "me", "result": result, "rating": 500},
+def game(url, result="win", cp=0, rating=1000):
+    return {"url": url, "white": {"username": "me", "result": result, "rating": rating},
             "black": {"username": "them", "result": "checkmated" if result == "win" else "win", "rating": 500},
             "time_class": "rapid", "time_control": "600", "pgn": PGN, "end_time": 1}
 
@@ -52,3 +52,20 @@ def test_a_good_start_counts_pieces_out_and_castling():
     three_out = dict(game("b"), pgn=PGN.replace("5. d3 d6", "5. Nc3 d6"))  # Nf3, Bc4, Nc3 and castled
     assert ladder._development([two_out], {}, {"player": "me"}) == 0
     assert ladder._development([three_out], {}, {"player": "me"}) == 100
+
+
+def test_habits_come_first_the_rating_follows(monkeypatch):
+    """Owner, 29 Nov: rated about 466 and shown level 2 (rated 800 to 1,200). A level opens when your habits meet the
+    one below AND your rating is within 200 of its range; a level your habits already meet waits, and the page says so."""
+    from coach import course
+    monkeypatch.setattr(course, "tags", lambda moves: {})
+    clean = lambda games: {g["url"]: [row()] for g in games}
+    low = [game(f"g{i}", rating=466) for i in range(10)]
+    page = ladder.ladder(low, clean(low), "me")
+    assert page["current"] == 0 and page["levels"][0]["done"]
+    assert page["held"] == {"level": page["levels"][1]["name"], "opens_at": 600, "rating": 466}
+    at = [game(f"g{i}", rating=600) for i in range(10)]
+    page = ladder.ladder(at, clean(at), "me")
+    assert page["current"] >= 1 and page.get("held", {}).get("opens_at") != 600
+    unknown = [{**g, "white": {**g["white"], "rating": None}} for g in low]  # no rating: the habits alone, as before
+    assert ladder.ladder(unknown, clean(unknown), "me")["current"] >= 1

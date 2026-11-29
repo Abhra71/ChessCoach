@@ -16,6 +16,10 @@ from coach import clock, insights
 from coach.review import biggest
 
 WINDOW = 20  # the last 20 checked games
+# A level opens when your habits meet the one below it AND your rating is within 200 of the level's own range
+# (owner, 29 Nov: rated about 466 and shown level 2, "Club player, rated 800 to 1,200"). Habits come first, the rating
+# follows: a level your habits already meet waits for the rating, and the page says so.
+OPENS = [0, 600, 1000, 1400, 1800]
 WINNING = 300  # "you were winning": a position at least 3 pawns up, by the engine's count
 HANG, FORK = "left a piece hanging", "walked into a fork or trick"  # the practice set's sections
 FREE, STALEMATE = "missed a free capture", "stalemated a won game"
@@ -168,7 +172,16 @@ def ladder(games, moves, player, window=WINDOW):
         if not done and current is None:
             current = len(levels)
         levels.append({"id": lid, "name": name, "band": band, "skills": out, "done": done})
-    return {"games": len(checked), "levels": levels, "current": len(levels) - 1 if current is None else current}
+    current = len(levels) - 1 if current is None else current
+    out = {"games": len(checked), "levels": levels, "current": current}
+    me = checked[0]["white"] if checked[0]["white"]["username"].lower() == player.lower() else checked[0]["black"]
+    rating = me.get("rating")  # from your newest checked game
+    if isinstance(rating, (int, float)):
+        cap = max(i for i, floor in enumerate(OPENS) if rating >= floor)
+        if current > cap:  # your habits are ahead of your rating: the next level waits for it
+            out["current"] = cap
+            out["held"] = {"level": levels[cap + 1]["name"], "opens_at": OPENS[cap + 1], "rating": rating}
+    return out
 
 
 def page():

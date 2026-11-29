@@ -914,7 +914,10 @@ async function levelView() {
     const lv = p.levels[sel], mine = sel === p.current, total = lv.skills.length, doneN = lv.skills.filter(x => x.met).length;
     const ladder = `<div class="ladder">${p.levels.map((l, i) => `<button class="lstepbox ${i < p.current || l.done ? "done" : i === p.current ? "now" : ""} ${i === sel ? "sel" : ""}" data-lv="${i}" title="Players here are usually rated ${esc(l.band)}. You move up by meeting the aims, not by rating.">
       <span class="lcircle num">${l.done ? svg("check") : i + 1}</span><b>${esc(l.rank || l.name)}</b>${l.rank ? `<span class="small muted">${esc(l.name)}</span>` : ""}<span class="faint small">${esc("rated " + l.band.replace(/^about /, "").replace("up to ", "≤ ").replace(" and above", "+"))}</span></button>`).join("")}</div>`;
-    const line = mine
+    const held = mine && p.held;  // your habits are ahead of your rating (29 Nov): say so, it opens with the rating
+    const line = held
+      ? `<span>Your habits already meet <b>${esc(p.levels[p.current + 1].rank || p.held.level)}</b>. It opens when your rating reaches <b class="num">${p.held.opens_at}</b> (now ${p.held.rating}): habits come first, the rating follows.</span>`
+      : mine
       ? (up ? `<b class="num">${doneN} of ${total}</b>&nbsp;done ${svg("down")} all ${total}: Level ${p.current + 2}` : "The top level. Keep it there.")
       : sel > p.current ? `Level ${sel + 1}: a look ahead. Your numbers today, against its aims.`
       : `Level ${sel + 1}: done.`;
