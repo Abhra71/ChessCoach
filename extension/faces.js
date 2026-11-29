@@ -119,7 +119,73 @@
       <path d="M${x - 4} ${y - 5} v6 M${x} ${y - 6} v7 M${x + 4} ${y - 5} v6" stroke="${D}" stroke-width="1.1" stroke-linecap="round"/>`;
   }
 
+  // ---- Viktor's new look (step 4, 29 Nov; a preview until the owner says yes: window.KW_LOOK_V2) ----
+  // Same cartoon, film quality: soft light on the skin from the upper left, a rim of light on the right, a shadow under
+  // the chin, a beard with strands, glasses with glints, a knitted cardigan over a shirt, his notebook under his arm.
+  // The moving parts keep their names (kw-pose, kw-brows, kw-eyes, kw-mouth, kw-talk, arms), so every movement works.
+  let v2n = 0;
+  function viktorV2(situation) {
+    const n = ++v2n, id = s => `kv${n}-${s}`;
+    const [mood, leftArm, rightArm] = SITUATION[situation] || SITUATION.calm;
+    const SKIN = `url(#${id("skin")})`, KNIT = `url(#${id("knit")})`, BEARD = `url(#${id("beard")})`;
+    const L2 = { skin: "#EBC3A0", shade: "#C99A76", top: KNIT };
+    const arm = (side, name) => {
+      const [path, at, kind] = (ARM[name] && ARM[name][side]) || ARM.rest[side];
+      return `<path d="${path}" stroke="#4A3120" stroke-width="17" stroke-linecap="round" fill="none"/>
+        <path d="${path}" stroke="${KNIT}" stroke-width="14" stroke-linecap="round" fill="none"/>${hand(at, L2, kind)}`;
+    };
+    const brows = BROWS[mood];
+    const head = `<g transform="translate(30 13)"><g class="kw-pose">
+        <path d="M30 56 C28 50 30 44 34 43 C38 50 37 60 35 66 C31 65 30 61 30 56Z" fill="#D9A983"/>
+        <path d="M90 56 C92 50 90 44 86 43 C82 50 83 60 85 66 C89 65 90 61 90 56Z" fill="#C99A76"/>
+        <ellipse cx="60" cy="60" rx="26.5" ry="29.5" fill="${SKIN}"/>
+        <path d="M80 42 C88 52 88 70 80 82" stroke="#FFE6CF" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round"/>
+        <path d="M44 41 Q52 37 60 38 M47 44 Q55 41 63 42" stroke="#C99A76" stroke-width="1" fill="none" opacity=".7" stroke-linecap="round"/>
+        <path d="M33 58 C30 42 34 33 41 30 C41 38 42 42 44 46 C43 40 45 35 49 33 C46 40 46 45 47 49 C42 47 37 51 33 58Z" fill="url(#${id("hair")})"/>
+        <path d="M87 58 C90 42 86 33 79 30 C79 38 78 42 76 46 C77 40 75 35 71 33 C74 40 74 45 73 49 C78 47 83 51 87 58Z" fill="url(#${id("hair")})"/>
+        <path d="M37 40 Q40 36 44 35 M83 40 Q80 36 76 35" stroke="#F2F0EC" stroke-width="1.2" fill="none" opacity=".8" stroke-linecap="round"/>
+        <ellipse cx="44" cy="69" rx="5" ry="3" fill="#E58E7A" opacity=".28"/><ellipse cx="76" cy="69" rx="5" ry="3" fill="#E58E7A" opacity=".28"/>
+        <g class="kw-brows" stroke="#9A958E" stroke-width="3" stroke-linecap="round" fill="none"><path d="${brows[0]}"/><path d="${brows[1]}"/></g>
+        ${eyes(mood)}
+        <path d="M40 63 Q42 65 44 64 M80 63 Q78 65 76 64" stroke="#C99A76" stroke-width=".9" fill="none" opacity=".8"/>
+        <path d="M60 60 Q56.5 68 59 71 Q62 72 64 70" stroke="#B9886A" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <ellipse cx="61.5" cy="67" rx="1.6" ry="1" fill="#FFF1E3" opacity=".7"/>
+        <path d="M36 70 C37 92 48 101 60 101 C72 101 83 92 84 70 C80 80 73 82 66 81 Q60 79 54 81 C47 82 40 80 36 70Z" fill="${BEARD}"/>
+        <path d="M44 84 Q46 92 50 96 M52 86 Q53 94 56 99 M68 86 Q67 94 64 99 M76 84 Q74 92 70 96 M60 88 L60 99" stroke="#8C8882" stroke-width=".8" fill="none" opacity=".6"/>
+        <path d="M47 73 Q53 69 60 72 Q67 69 73 73 Q68 77 60 75 Q52 77 47 73Z" fill="#C8C4BE"/>
+        <g class="kw-mouth">${MOUTH[mood].replace(/LIPS/g, "#8E5446")}</g>
+        <ellipse class="kw-talk" cx="60" cy="78" rx="5.5" ry="4" fill="#5A2A22"/>
+        <g fill="rgba(210,230,255,.10)" stroke="#2E2A26" stroke-width="2.1"><circle cx="49" cy="59" r="7.4"/><circle cx="71" cy="59" r="7.4"/></g>
+        <path d="M56.4 58.5 Q60 55.6 63.6 58.5 M41.6 58 L35 56 M78.4 58 L85 56" stroke="#2E2A26" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <path d="M44.5 55 Q46.5 53.2 49 53.4 M66.5 55 Q68.5 53.2 71 53.4" stroke="#fff" stroke-width="1.3" fill="none" opacity=".85" stroke-linecap="round"/>
+      </g></g>`;
+    return `<svg viewBox="0 0 180 176" xmlns="http://www.w3.org/2000/svg" class="kw-face kw-figure kw-viktor kw-v2 kw-${mood} kw-do-${situation}" role="img" aria-label="viktor">
+      <defs>
+        <radialGradient id="${id("skin")}" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#F6D7BB"/><stop offset=".55" stop-color="#E9BF9C"/><stop offset="1" stop-color="#CF9C78"/></radialGradient>
+        <linearGradient id="${id("knit")}" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#86603F"/><stop offset="1" stop-color="#57391F"/></linearGradient>
+        <linearGradient id="${id("beard")}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3E0DB"/><stop offset="1" stop-color="#A9A59F"/></linearGradient>
+        <linearGradient id="${id("hair")}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6E3DE"/><stop offset="1" stop-color="#A29E97"/></linearGradient>
+        <pattern id="${id("rib")}" width="5" height="6" patternUnits="userSpaceOnUse"><path d="M2.5 0 V6" stroke="#000" stroke-opacity=".10" stroke-width="1.4"/></pattern>
+      </defs>
+      <path d="M81 92 L81 116 Q90 124 99 116 L99 92 Z" fill="#CF9C78"/>
+      <ellipse cx="90" cy="104" rx="11" ry="4" fill="#000" opacity=".16"/>
+      <path d="M38 180 C40 134 60 114 80 113 L90 128 L100 113 C120 114 140 134 142 180Z" fill="#DCE5EE"/>
+      <path d="M80 113 L90 128 L86 116 Z M100 113 L90 128 L94 116 Z" fill="#F4F7FA"/>
+      <path d="M38 180 C40 134 58 115 78 112 L90 150 L90 180Z M142 180 C140 134 122 115 102 112 L90 150 L90 180Z" fill="${KNIT}"/>
+      <path d="M38 180 C40 134 58 115 78 112 L90 150 L90 180Z M142 180 C140 134 122 115 102 112 L90 150 L90 180Z" fill="url(#${id("rib")})"/>
+      <path d="M78 112 L90 150 M102 112 L90 150" stroke="#3F2A19" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="88" cy="158" r="2.2" fill="#2E1E12"/><circle cx="88" cy="170" r="2.2" fill="#2E1E12"/>
+      <path d="M128 140 Q133 152 131 166" stroke="#FFE3C6" stroke-width="1.6" fill="none" opacity=".25"/>
+      <g transform="rotate(-14 44 160)"><rect x="30" y="146" width="30" height="24" rx="3" fill="#7B2F25"/>
+        <rect x="31" y="167" width="28" height="3" fill="#F1E8D6"/><rect x="50" y="146" width="3" height="24" fill="#C9A24A"/></g>
+      ${head}
+      <g class="kw-arm-l">${arm("l", leftArm)}</g>
+      <g class="kw-arm-r">${arm("r", rightArm)}</g>
+    </svg>`;
+  }
+
   function figure(coach, situation = "calm") {
+    if (coach === "viktor" && typeof window !== "undefined" && window.KW_LOOK_V2) return viktorV2(situation);
     const L = LOOK[coach] || LOOK.maya;
     const [mood, leftArm, rightArm] = SITUATION[situation] || SITUATION.calm;
     const fill = s => s.replace(/HAIR/g, L.hair).replace(/COLLAR/g, L.collar).replace(/LIPS/g, L.lips);
