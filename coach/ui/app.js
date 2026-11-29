@@ -2086,8 +2086,22 @@ async function gameView(id) {
       m.label === "Brilliant" || / You punished their mistake\./.test(m.text) ||
       (m.kind === "slip" && (m.arrows || []).some(a => a[2] === "Your chance"))))
     .map(({ m, p }) => ({ ply: p, steps: [], loss: 0, move_number: g.move_numbers[p - 1],
-      good: m.label === "Brilliant" ? "Brilliant move" : m.kind === "slip" ? "A chance you missed" : "You punished their mistake" }));
-  const moments = [...g.key_moments, ...goodMoments].sort((a, b) => a.ply - b.ply), keyPly = new Set(moments.map(m => m.ply));
+      good: m.label === "Brilliant" ? "Brilliant move" : m.kind === "slip" ? "A chance you missed" : "You punished their mistake", size: m.lost || 0 }))
+    // the three biggest chances you missed, not every one (a wild game had six: the list read as all bad)
+    .filter((k, _, all) => k.good !== "A chance you missed" || all.filter(o => o.good === k.good).sort((x, y) => y.size - x.size).slice(0, 3).includes(k));
+  // and your strong moves (owner, 30 Nov: "good and bad together"): your best or excellent moves that won a rook or
+  // the queen, set up an attack on something undefended, or won a minor piece; three at most, none right next to
+  // another moment, the biggest first
+  const near = p => [...g.key_moments, ...goodMoments].some(k => Math.abs(k.ply - p) <= 2);
+  const STRONG = [[/^You took their (queen|rook)/, "You won their $1"], [/which nobody defends/, "A strong attack"],
+    [/^You took their (knight|bishop)/, "You won their $1"]];
+  const strong = [];
+  for (const [re, what] of STRONG) said.forEach((m, i) => {
+    const p = i + 1, hit = m && m.mine && ["Best", "Excellent", "Brilliant"].includes(m.label) && re.exec(m.text);
+    if (hit && strong.length < 3 && !near(p) && !strong.some(s => Math.abs(s.ply - p) <= 2))
+      strong.push({ ply: p, steps: [], loss: 0, move_number: g.move_numbers[p - 1], good: what.replace("$1", hit[1] || "") });
+  });
+  const moments = [...g.key_moments, ...goodMoments, ...strong].sort((a, b) => a.ply - b.ply), keyPly = new Set(moments.map(m => m.ply));
   const END = { checkmated: "checkmated.", resigned: "resigned.", timeout: "ran out of time.", abandoned: "left the game.",
     stalemate: "Stalemate: a draw.", agreed: "A draw by agreement.", repetition: "A draw by repetition.",
     insufficient: "A draw: not enough pieces to mate.", timevsinsufficient: "A draw: time ran out, but no mate was possible.",
