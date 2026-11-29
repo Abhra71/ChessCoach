@@ -902,12 +902,13 @@ a.kw-point:not(.nav a) { box-shadow: 0 0 0 2px var(--accent); animation: kwpoint
 /* 28 Nov, the owner: "the search should go up slightly, more highlighted": above the cards, a soft green edge */
 .explore { margin: 2px 0 22px; }
 .explore-box { display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-radius: 12px; cursor: text;
-  background: color-mix(in srgb, var(--good, #81b64c) 7%, var(--surface));  /* --surface: right in light and dark */
-  border: 1.5px solid color-mix(in srgb, var(--good, #81b64c) 55%, var(--line));
-  box-shadow: 0 2px 12px rgba(0,0,0,.12); transition: border-color .15s, box-shadow .15s; }
-.explore-box:hover { border-color: color-mix(in srgb, var(--good, #81b64c) 80%, var(--line, #3a3733)); }
-.explore-box:focus-within { border-color: var(--good, #81b64c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--good, #81b64c) 22%, transparent); }
-.explore-box svg { width: 19px; height: 19px; opacity: .9; flex: none; color: var(--good, #81b64c); }
+  /* a white edge with a soft white glow, no green inside (owner, 28 and 29 Nov); --text is white in dark, near-black in light */
+  background: var(--surface);
+  border: 1.5px solid color-mix(in srgb, var(--text) 55%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--text) 14%, transparent); transition: border-color .15s, box-shadow .15s; }
+.explore-box:hover { border-color: color-mix(in srgb, var(--text) 80%, transparent); }
+.explore-box:focus-within { border-color: var(--text); box-shadow: 0 0 0 3px color-mix(in srgb, var(--text) 14%, transparent), 0 0 22px color-mix(in srgb, var(--text) 22%, transparent); }
+.explore-box svg { width: 19px; height: 19px; opacity: .9; flex: none; color: var(--text); }
 .explore-box input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: inherit; font: inherit; font-size: 15px; }
 #xres { margin-top: 10px; }
 .xgroup { margin: 10px 0 14px; }
