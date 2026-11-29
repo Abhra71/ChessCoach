@@ -18,6 +18,8 @@
 .kcb.shine .kcb-logo::after { animation: kcbshine 1.1s ease-out forwards; }
 @keyframes kcbshine { 0% { opacity: 1; transform: translateX(-90%); } 100% { opacity: 0; transform: translateX(90%); } }
 .kcb-sparks { position: absolute; left: 0; top: 0; pointer-events: none; }
+.kcb-vfx { position: absolute; pointer-events: none; }
+.kcb-logo.vfx-on::after { display: none; }
 .kcb-body { position: relative; z-index: 1; }
 .kcb-kind { font-size: 11.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
   background: linear-gradient(90deg, #c08bff, #ffb15a, #8be06a, #5fd6c8); -webkit-background-clip: text; background-clip: text; color: transparent; }
