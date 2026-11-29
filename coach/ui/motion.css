@@ -1,0 +1,55 @@
+/* ---------- step 4 (29 Nov): the Knight Club banner, in the badge banner's family (the owner likes that one) ---------- */
+.kcb { position: fixed; top: 14px; left: 50%; z-index: 2147483002; width: min(560px, calc(100vw - 32px));
+  padding: 14px 18px 16px; border-radius: 24px; color: #f6f1ff; text-align: left;
+  background: radial-gradient(120% 90% at 50% 0%, #3a2160 0%, #1d1838 55%, #12162c 100%);
+  border: 3px solid #0b0816; box-shadow: 0 6px 0 #0b0816, 0 16px 36px rgba(0,0,0,.45);
+  font: 500 15px "Segoe UI", system-ui, sans-serif; transform: translate(-50%, -170%); }
+.kcb.in { animation: kcbdrop .75s cubic-bezier(.2,1.5,.4,1) forwards; }
+.kcb.out { animation: kcbup .38s ease-in forwards; }
+@keyframes kcbdrop { 0% { transform: translate(-50%, -170%); } 62% { transform: translate(-50%, 7px) scaleY(.9); }
+  82% { transform: translate(-50%, -3px) scaleY(1.03); } 100% { transform: translate(-50%, 0); } }
+@keyframes kcbup { to { transform: translate(-50%, -170%) rotate(-2deg); opacity: 0; } }
+.kcb-logo { position: relative; width: 52%; margin: 0 auto 4px; min-height: 40px; }
+.kcb-logo svg { width: 100%; height: auto; display: block; overflow: visible; }
+.kcb-logo::after { content: ""; position: absolute; inset: -6% -4%; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+  background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.75) 50%, transparent 62%); transform: translateX(-90%); }
+.kcb.shine .kcb-logo::after { animation: kcbshine 1.1s ease-out forwards; }
+@keyframes kcbshine { 0% { opacity: 1; transform: translateX(-90%); } 100% { opacity: 0; transform: translateX(90%); } }
+.kcb-sparks { position: absolute; left: 0; top: 0; pointer-events: none; }
+.kcb-body { position: relative; z-index: 1; }
+.kcb-kind { font-size: 11.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; text-align: center;
+  background: linear-gradient(90deg, #c08bff, #ffb15a, #8be06a, #5fd6c8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.kcb-who { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 4px; font-size: 14px; }
+.kcb-who > svg { width: 24px; height: 24px; border-radius: 50%; }
+.kcb p { margin: 10px 2px 0; line-height: 1.55; color: #ece6f8; }
+.kcb-acts { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
+.kcb-btn { background: linear-gradient(180deg, #ffd36e, #f39a2f); color: #2a1606; border: 2px solid #0b0816; box-shadow: 0 3px 0 #0b0816; font-weight: 700; }
+.kcb-x { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+  background: rgba(255,255,255,.08); color: #fff; font-size: 13px; z-index: 2; }
+.kcb-x:hover { background: rgba(255,255,255,.18); }
+.kcb-x svg { position: absolute; inset: -4px; width: 42px; height: 42px; transform: rotate(-90deg); pointer-events: none; }
+.kcb-x circle { fill: none; stroke: #ffcf6b; stroke-width: 3; stroke-dasharray: 132; stroke-dashoffset: 0; }
+.kcb.done .kcb-x circle { animation: kcbring var(--stay, 14s) linear forwards; }
+.kcb:hover .kcb-x circle { animation-play-state: paused; }
+@keyframes kcbring { to { stroke-dashoffset: 132; } }
+
+/* ---------- movement across the app: buttons answer, cards lift a little ---------- */
+.btn, .ltool, .avatar-opt, .tcard, .pcard { transition: transform .12s ease, box-shadow .2s ease, filter .15s ease; }
+.btn:active, .ltool:active, .avatar-opt:active { transform: scale(.96); }
+.tcard:hover, .pcard:hover { transform: translateY(-2px); }
+
+/* ---------- the coaches come alive: breathing, glancing, a mouth that follows the real voice ---------- */
+.kw-coach .kw-char > svg { transform-origin: 50% 100%; animation: kwbreathe 4.2s ease-in-out infinite; }
+@keyframes kwbreathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.006, 1.016); } }
+.kw-face .kw-eyes circle { transition: transform .35s ease; }
+.kw-face.glance-l .kw-eyes circle { transform: translateX(-1.6px); }
+.kw-face.glance-r .kw-eyes circle { transform: translateX(1.6px); }
+.kw-coach.live-voice .kw-face .kw-talk { animation: none; opacity: 1; transform-origin: 60px 76px;
+  transform: scaleY(calc(.18 + var(--talk, 0) * 1.1)) scaleX(calc(.9 + var(--talk, 0) * .2)); transition: transform .05s linear; }
+.kw-coach.live-voice .kw-face .kw-mouth { opacity: 0; }
+.kw-coach.live-voice .kw-char > svg { animation-duration: 3s; }
+@media (prefers-reduced-motion: reduce) {
+  .kcb, .kcb.in, .kcb.out, .kcb-logo::after { animation: none !important; transform: translate(-50%, 0); }
+  .kw-coach .kw-char > svg { animation: none; }
+  .tcard:hover, .pcard:hover { transform: none; }
+}
