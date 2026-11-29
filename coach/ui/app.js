@@ -475,6 +475,17 @@ function helpful(el, where) {
 }
 
 // ---------- shell ----------
+// The player's picture beside their name (coach/profile.py): their own avatar if they picked one, else their chess.com
+// picture, else the pawn (also when the picture can't load, offline)
+const picKey = s => (s && (s.piece || s.avatar)) || "";
+function pieceAvatar(k) {
+  return `<span class="avatar-piece"><svg viewBox="0 0 45 45" aria-hidden="true">${(typeof PIECES !== "undefined" && PIECES[k]) || ""}</svg></span>`;
+}
+function mePic(s) {
+  if (s && s.piece) return pieceAvatar(s.piece);
+  const src = (s && s.avatar) || "";
+  return src ? `<img src="${esc(src)}" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML = svg('pawn')">` : svg("pawn");
+}
 function shell(active, body) {
   const item = (route, name, icon) =>
     `<a href="#/${route}" class="${active === route ? "on" : ""}" aria-label="${name}" title="${name}">${svg(icon)}<span>${name}</span></a>`;
@@ -484,7 +495,7 @@ function shell(active, body) {
         <div class="brand"><div class="brand-mark" style="color:var(--on-invert)">${svg("pawn")}</div><span>Knightwise</span></div>
         <nav class="nav">${item("home", "Home", "home")}${item("games", "Games", "games")}${item("practice", "Practice", "practice")}${item("train", "Train", "barbell")}${item("plan", "Your plan", "plan")}${item("course", "Your course", "book")}${item("level", "Your level", "up")}${item("progress", "Progress", "progress")}</nav>
         <div class="side-foot" id="status" hidden></div>
-        <a class="side-me" href="#/settings" title="Your chess.com account and settings"><span class="me-pic">${svg("pawn")}</span>
+        <a class="side-me" href="#/settings" title="Your chess.com account and settings"><span class="me-pic" id="mepic" data-pic="${esc(picKey(STATUS))}">${mePic(STATUS)}</span>
           <span class="me-name" id="mename">${esc((STATUS && STATUS.player) || "")}</span></a>
         <div class="side-icons">
           <button id="sideset" class="${active === "settings" ? "on" : ""}" title="Settings">${svg("settings")}</button>
@@ -543,6 +554,7 @@ function paintStatus() {
   const icon = $("#synced");
   if (icon) { icon.title = text; icon.querySelector(".dot").className = `dot ${!s.phase || s.phase === "error" ? "bad" : busy ? "busy" : "ok"}`; }
   const me = $("#mename"); if (me && s.player && !me.textContent) me.textContent = s.player;
+  const pic = $("#mepic"); if (pic && pic.dataset.pic !== picKey(s)) { pic.dataset.pic = picKey(s); pic.innerHTML = mePic(s); }  // changed on chess.com
   const bar = document.querySelector(".box.checking");  // Home's own bar moves too (18 Nov: it stayed on 2 of 20)
   if (bar) {
     if (busy && !older && s.total) {
@@ -2430,6 +2442,13 @@ async function settingsView() {
       <div class="settings-row"><div><h3 title="Only public games are read. No password.">chess.com account</h3></div>
         <div class="stack"><b>${esc(st.player || "")}</b>
           <button class="linkish small bad-text" id="startover" style="margin-left:16px">Wrong account? Start over</button></div></div>
+      <div class="settings-row"><div><h3 title="Beside your name, bottom left">Your picture</h3></div>
+        <div class="stack"><div class="avatars" id="avatars">
+          <button class="avatar-opt ${st.piece ? "" : "on"}" data-piece="" title="Your chess.com picture: it changes when you change it there">
+            <span class="me-pic">${mePic({ avatar: st.avatar })}</span><small>chess.com</small></button>
+          ${["K", "Q", "R", "B", "N", "P"].map(k => `<button class="avatar-opt ${st.piece === k ? "on" : ""}" data-piece="${k}" title="${{ K: "King", Q: "Queen", R: "Rook", B: "Bishop", N: "Knight", P: "Pawn" }[k]}">
+            <span class="me-pic">${pieceAvatar(k)}</span></button>`).join("")}</div>
+          <span class="small muted">${st.avatar ? "Your chess.com picture, unless you pick one of these." : "No picture on chess.com: pick one here, or add one there."}</span></div></div>
       <div class="settings-row"><div><h3>Appearance</h3></div>
         <div><div class="seg" id="theme">${["system", "dark", "light"].map(t => `<button data-t="${t}" class="${s.theme === t ? "on" : ""}">${cap(t)}</button>`).join("")}</div></div></div>
       <div class="settings-row"><div><h3 title="Your coaches speak. It runs on this computer, no internet needed.">Voice</h3></div>
@@ -2528,6 +2547,13 @@ async function settingsView() {
   };
   $("#folder").onclick = () => api("/api/open-folder", {}).catch(() => {});
   // no "Change" (24 Oct, owner: it mixed two players' progress): a wrong account starts over, cleanly
+  document.querySelectorAll("#avatars [data-piece]").forEach(b => b.onclick = async () => {
+    const r = await api("/api/avatar", { piece: b.dataset.piece || null }).catch(() => null);
+    if (!r || !r.ok) return;
+    STATUS = { ...STATUS, avatar: r.avatar, piece: r.piece };
+    document.querySelectorAll("#avatars [data-piece]").forEach(x => x.classList.toggle("on", x === b));
+    paintStatus();
+  });
   $("#startover").onclick = async () => {
     if (!confirm(`Start over with another account?\n\nThis clears everything Knightwise knows about ${st.player}: games, practice, ` +
       "your plan, course, badges and streak. Your AI keys and settings stay.")) return;

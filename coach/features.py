@@ -108,7 +108,7 @@ FEATURES = [
     # always there
     {"id": "settings", "name": "Settings", "page": "settings", "coach": "maya", "always": True,
      "story": "Your locker in the club",
-     "data": ["settings.json"]},
+     "data": ["settings.json", "profile.json"]},  # profile.json: your picture beside your name
 ]
 
 # Moments the coach says in her own greeting (coach/coaches.py speak) rather than as a suggestion (coach/nudge.py):

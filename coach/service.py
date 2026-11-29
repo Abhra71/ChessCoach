@@ -744,6 +744,11 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/words/looked":  # a chess word tapped for its meaning
             from coach import words
             return self.send(200, json.dumps({"ok": words.looked_up(str(body.get("word", ""))[:60])}), "application/json")
+        if path == "/api/avatar":  # the player's own avatar, or null for their chess.com picture
+            from coach import profile
+            piece = body.get("piece")
+            return self.send(200, json.dumps({"ok": profile.choose(piece if piece else None), **profile.picture(player())}),
+                             "application/json")
         if path == "/api/words/met":  # a new chess word was underlined in front of the player: ordinary from now on
             from coach import words
             return self.send(200, json.dumps({"ok": words.met(str(body.get("word", ""))[:60])}), "application/json")
@@ -1293,7 +1298,8 @@ def today_done():
 
 
 def status():
-    return {"version": VERSION, "player": player(), "last_update": STATE.get("last_update"), "phase": STATE.get("phase"),
+    from coach import profile
+    return {"version": VERSION, "player": player(), **profile.picture(player()), "last_update": STATE.get("last_update"), "phase": STATE.get("phase"),
             "done": STATE.get("done", 0), "total": STATE.get("total", 0), "error": STATE.get("error"),
             "older": STATE.get("older"),  # the older games being checked while the app is ready (27 Oct)
             "data_version": STATE.get("data_version", 0),
@@ -1344,7 +1350,7 @@ def set_player(username):
     if not username or len(username) > 30 or not all(c.isalnum() or c in "-_" for c in username):
         return False, "That doesn't look like a chess.com username."
     try:
-        fetch.get_json(f"https://api.chess.com/pub/player/{username}")
+        profile_data = fetch.get_json(f"https://api.chess.com/pub/player/{username}")
     except urllib.error.HTTPError as e:
         return False, "No chess.com player with that name." if e.code == 404 else "chess.com didn't answer. Try again."
     except OSError:
@@ -1356,6 +1362,8 @@ def set_player(username):
             f.unlink()
     DATA.mkdir(parents=True, exist_ok=True)
     (DATA / "player.txt").write_text(username)
+    from coach import profile
+    profile.save(username, profile_data)  # their chess.com picture, from the same answer: shown from the first step
     WAKE.set()
     return True, "Saved."
 
@@ -1419,6 +1427,8 @@ def update_once():
     STATE.update(phase="downloading your games", done=0, total=0, error=None)
     from coach import fixes
     fixes.refresh()  # once a day: the fix file from GitHub (never fails; offline keeps the last copy)
+    from coach import profile
+    profile.refresh(player())  # their chess.com picture: changed, removed or added again (never fails)
     fetch.fetch(player(), progress=lambda done, total: STATE.update(done=done, total=total))  # month by month (28 Nov)
     STATE.update(done=0, total=0)
     if not puzzles.current() and not puzzles.from_pack():  # first run (the packed set), or the library grew
