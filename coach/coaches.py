@@ -222,6 +222,9 @@ SAY["idle"] = {
         "Chennai is Anand's city, and Carlsen won his first world title there in 2013. The whole city was watching.",
         "Blitz is my favourite thing and my weakness. Too many quick games, though, and the same mistakes come back.",
         "As a junior I did five minutes of puzzles every morning before school. That's where Today's 5 minutes comes from.",
+        # colleagues and friends in the club (owner, 30 Nov: give that feel, without saying it every time)
+        "Viktor says I play too fast. He's right, but don't tell him I said so.",
+        "For the long view of how you're doing, that's Viktor's corner of the club. I'll stay with your games.",
     ],
     "viktor": [
         "I taught at a chess school in Berlin for thirty years. Calculation first, always: see it before you move it.",
@@ -233,6 +236,8 @@ SAY["idle"] = {
         "Every opening has a story, and every mistake has a reason. My job is to find yours.",
         "As a boy I played whole games in my head on the tram. It's why I like Blindfold so much.",
         "I've studied every World Championship match. The best players weren't the fastest: they checked.",
+        "Maya beat me at blitz again this morning. I have decided that blitz doesn't count.",
+        "Maya finds the mistakes in your games; I keep the record of how you fix them. Between us, nothing gets lost.",
     ],
 }
 

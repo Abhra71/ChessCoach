@@ -1247,7 +1247,7 @@ a.pcard, a.pcard * { text-decoration: none; } a.pcard { color: inherit; } a.pcar
 .club-x:hover { color: #fff; }
 .club-acts { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
 .club-btn { background: linear-gradient(180deg, var(--club-hi), var(--club)); color: var(--club-ink); border: 0; font-weight: 700; }
-.club-card .crest { flex: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,.5)); animation: crestIn .8s .1s cubic-bezier(.2, 1.4, .3, 1) both; }
+.club-card .club-mark { display: block; height: 26px; width: auto; margin-bottom: 6px; filter: drop-shadow(0 2px 6px rgba(0,0,0,.5)); animation: crestIn .8s .1s cubic-bezier(.2, 1.4, .3, 1) both; }
 .club-shine { position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(115deg, transparent 35%, color-mix(in srgb, var(--club-hi) 22%, transparent) 50%, transparent 65%);
   transform: translateX(-120%); animation: clubShine 1.4s .35s ease-out both; }
@@ -1255,7 +1255,7 @@ a.pcard, a.pcard * { text-decoration: none; } a.pcard { color: inherit; } a.pcar
 @keyframes clubOut { to { opacity: 0; transform: translate(-50%, -14px) scale(.97); } }
 @keyframes crestIn { from { opacity: 0; transform: scale(.6) rotate(-12deg); } to { opacity: 1; transform: none; } }
 @keyframes clubShine { to { transform: translateX(120%); } }
-@media (prefers-reduced-motion: reduce) { .club-card, .club-card .crest, .club-shine { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .club-card, .club-card .club-mark, .club-shine { animation: none; } }
 .club-head { display: flex; align-items: center; gap: 14px; justify-content: flex-start; }
 .club-head .club-kind { margin-bottom: 2px; }
 .club-head .club-logo { height: 78px; width: auto; flex: none; }  /* the KNIGHT CLUB wordmark (owner, 30 Nov: not the crest) */

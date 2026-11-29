@@ -1188,7 +1188,38 @@ HUBS = ("home", "games", "train", "progress", "plan", "course", "level")  # app 
 
 def with_point(said, q):
     """The coach's words on an app page, with the day's one suggestion, then a chess word to introduce."""
-    return with_word(_with_point(said, q), q)
+    return _first_meeting(said, q) or with_word(_with_point(said, q), q)
+
+
+# The very first meeting with each coach is a warm welcome (owner, 30 Nov): Maya's is the club's welcome on Home
+# (coach/memories.py); Viktor's the first time he speaks, on any of his pages; on chess.com Maya's own, the first time
+# she appears there. Said once ever, remembered with the club's other told lines.
+FIRST_MEET = {
+    "viktor": ("welcome-viktor", "Ah, our newest member. Welcome to the Knight Club. I'm Viktor, from Berlin: Maya and I "
+                                 "run this place together. She has your games; I keep your progress, your plan, and a "
+                                 "notebook full of stories."),
+    "chesscom": ("welcome-chesscom", "Hello from chess.com! Viktor and I work together at the Knight Club, in Knightwise: "
+                                     "he keeps your progress and plan there, and I'm the one who comes along with you here."),
+}
+
+
+def _first_meeting(said, q):
+    from coach import insights, memories, nudge
+    in_app = q.get("in") == "app"
+    key = ("viktor" if said.get("coach") == "viktor" else None) if in_app else "chesscom"
+    if not key or (not said.get("lines") and not said.get("quiet")) or not insights._player():
+        return None
+    if (in_app and q.get("tab", "home") not in HUBS) or (not in_app and q.get("section", "home") not in nudge.CHESSCOM_SECTIONS):
+        return None
+    mid, line = FIRST_MEET[key]
+    told = memories._told()
+    if mid in told or (key == "viktor" and "welcome" not in told):  # Viktor's: a new member, after Maya's welcome (a
+        return None  # player who had both coaches before this update has met him already)
+    memories.told(mid)
+    point = {"kind": "story", "id": mid, "line": line, "voice": "viktor" if key == "viktor" else "maya"}
+    if in_app:
+        return {**said, "point": point, "quiet": False, "lines": [line], "actions": [{"label": "Meet us", "app": "coaches", "best": True}]}
+    return {**said, "point": point, "quiet": False, "lines": [line] + (said.get("lines") or [])[1:]}
 
 
 def with_word(said, q):
@@ -1258,6 +1289,8 @@ def _with_point(said, q):
     if p.get("kind") in nudge.TOLD:  # a memory, a story moment, on this day: it is the greeting, shown first (3.3)
         keep = []
     acts = said.get("actions") or []
+    if p.get("kind") in nudge.TOLD and not p.get("action") and not p.get("route"):  # its own card, not the page's buttons
+        acts = [{"label": "Meet us", "app": "coaches", "best": True}] if p.get("id") == "welcome" else []
     if p.get("action"):  # it lives in the other place: one button to it, first
         acts = [p["action"]] + [a for a in acts if a.get("app") != p["action"].get("app") or not a.get("app")]
     elif in_app and p.get("route"):  # in the app: the suggestion's own button, alone, so it's clear what it opens
@@ -1268,6 +1301,8 @@ def _with_point(said, q):
                  "wrapped": "Play it", "blindfold": "Blindfold", "guess": "Guess the move",
                  "words": "Chess words", "meet": "Meet us"}.get(p.get("kind"), "Open it")
         acts = [{"label": label, "app": p["route"].split("@")[0], "best": True}]
+    shown = set()  # each button once (chess.com showed "Open Knightwise" twice)
+    acts = [a for a in acts if not (a.get("label") in shown or shown.add(a.get("label")))]
     return {**said, "point": p, "quiet": False, "lines": keep + [p["line"]], "actions": acts}
 
 

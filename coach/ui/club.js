@@ -118,20 +118,8 @@ loadWords().then(() => {
 
 // ---------- the Knight Club (step 4, 29 Nov): its crest, its gold, and story moments on a card of their own ----------
 // The app keeps its look; the club has its own face. Only the club's moments wear its gold: a coach's memory, a
-// story moment, "on this day", a new rank, a new chess word. They come up on their own card with the crest, instead
+// story moment, "on this day", a new rank, a new chess word. They come up on their own card with the KNIGHT CLUB logo (owner, 30 Nov: not the crest), instead
 // of hiding in the coach box like any suggestion (owner: "the storyline is not felt").
-let crestN = 0;
-function crest(size = 48, ribbon = true) {
-  const id = `kcg${++crestN}`, knight = (typeof PIECES !== "undefined" && PIECES.N) || "";
-  return `<svg class="crest" viewBox="0 0 100 ${ribbon ? 118 : 108}" width="${size}" height="${Math.round(size * (ribbon ? 1.18 : 1.08))}" aria-hidden="true">
-    <defs><linearGradient id="${id}" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#f6dc8c"/><stop offset=".5" stop-color="#d1a23f"/><stop offset="1" stop-color="#8f6619"/></linearGradient></defs>
-    <path d="M50 4 L91 15 V56 C91 83 72 100 50 108 C28 100 9 83 9 56 V15 Z" fill="#1c1a16" stroke="url(#${id})" stroke-width="4.5"/>
-    <path d="M50 12 L84 21 V56 C84 78 69 92 50 99 C31 92 16 78 16 56 V21 Z" fill="none" stroke="url(#${id})" stroke-width="1.2" opacity=".55"/>
-    <g transform="translate(25 22) scale(1.1)">${knight}</g>
-    ${ribbon ? `<path d="M6 86 H94 L88 95 L94 104 H6 L12 95 Z" fill="url(#${id})"/>
-    <text x="50" y="98.5" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing="1.6" fill="#1c1a16" font-family="inherit">KNIGHT CLUB</text>` : ""}
-  </svg>`;
-}
 const CLUB_TITLE = { memory: c => `From ${COACHES[c].name}'s past`, story: () => "The Knight Club", history: () => "On this day",
   rank: () => "A new rank", word: () => "A chess word" };
 function clubCard({ kind, coach, lines, actions = [], onClose }) {
@@ -140,7 +128,7 @@ function clubCard({ kind, coach, lines, actions = [], onClose }) {
   const card = document.createElement("div");
   card.className = "club-card"; card.setAttribute("role", "dialog"); card.setAttribute("aria-label", (CLUB_TITLE[kind] || CLUB_TITLE.story)(who));
   card.innerHTML = `<div class="club-shine"></div>
-    <div class="club-top">${crest(44)}<div><div class="club-kind">${esc((CLUB_TITLE[kind] || CLUB_TITLE.story)(who))}</div>
+    <div class="club-top"><div><img class="club-mark" src="/ui/club-logo.svg" alt="The Knight Club">${kind === "story" ? "" : `<div class="club-kind">${esc((CLUB_TITLE[kind] || CLUB_TITLE.story)(who))}</div>`}
       <div class="club-who">${window.KWRig ? KWRig.face(who) : KnightwiseFaces.svg(who, "pleased")}<b>${esc(COACHES[who].name)}</b>${KnightwiseFaces.flag ? KnightwiseFaces.flag(who) : ""}</div></div>
       <button class="club-x" title="Close" aria-label="Close">×</button></div>
     ${lines.map(l => `<p>${esc(l)}</p>`).join("")}
