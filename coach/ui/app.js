@@ -1997,11 +1997,11 @@ async function home() {
         }).join("")}</div>
         <span class="${btn("daily")}">${d.done_today ? "Play again" : "Start"}</span></a>
       ${last ? `<a class="box hcard" href="#/games/${last.id}">
-        <div class="row spread"><b class="ellipsis">${esc(last.opponent)} <span class="faint num">${last.opponent_rating}</span></b>
-          <span class="chip ${last.result}">${last.result === "win" ? "W" : last.result === "loss" ? "L" : "D"}</span></div>
+        <div class="row spread"><b class="ellipsis">Your last game <span class="muted" style="font-weight:400">vs ${esc(last.opponent)} <span class="faint num">${last.opponent_rating}</span></span></b>
+          <span class="chip ${last.result}" title="${last.result === "win" ? "You won" : last.result === "loss" ? "You lost" : "A draw"}">${last.result === "win" ? "W" : last.result === "loss" ? "L" : "D"}</span></div>
         <div class="mini-board" id="lastboard"></div>
-        <div class="row spread muted small"><span title="Key moments">${svg("bolt")} ${last.moments}</span>
-          <span title="Pieces given away">${svg("hang")} ${last.pieces_lost}</span></div>
+        <div class="row spread muted small"><span title="The moves where the game could turn">${svg("bolt")} ${last.moments} key moment${last.moments === 1 ? "" : "s"}</span>
+          <span title="Pieces you gave away for nothing">${svg("hang")} ${last.pieces_lost} piece${last.pieces_lost === 1 ? "" : "s"} lost</span></div>
         <span class="${btn("review")}">Review</span></a>` : ""}
       ${f ? `<a class="box hcard" href="#/practice/${encodeURIComponent(f.pattern)}">
         <div class="row spread"><b>Your focus</b><span class="hicon calm" title="Practise: ${esc((PATTERN_TITLE[f.pattern] || cap(f.pattern)).toLowerCase())}">${svg("practice")}</span></div>
