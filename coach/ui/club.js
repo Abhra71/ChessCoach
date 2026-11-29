@@ -47,7 +47,11 @@ function markWords(root, where) {
     const word = n.splitText(hit.m.index), after = word.splitText(hit.m[1].length), b = document.createElement("button");
     b.type = "button"; b.className = "term"; b.dataset.word = w; b.textContent = word.nodeValue;
     b.setAttribute("aria-label", `${word.nodeValue}: what does it mean?`);
-    word.replaceWith(b);
+    const punct = /^[.,;:!?)\]"'’”]+/.exec(after.nodeValue || "");  // "fork." : the stop stays with its word
+    if (punct) {
+      const wrap = document.createElement("span"); wrap.className = "term-wrap";
+      word.replaceWith(wrap); wrap.append(b, punct[0]); after.nodeValue = after.nodeValue.slice(punct[0].length);
+    } else word.replaceWith(b);
     if (after.nodeValue) nodes.push(after);  // the rest of this text may hold another new word
   }
 }

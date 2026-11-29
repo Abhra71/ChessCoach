@@ -1181,7 +1181,10 @@ a.pcard, a.pcard * { text-decoration: none; } a.pcard { color: inherit; } a.pcar
 /* ---------- the club (storyline 3.4 and 3.6, 28 Nov): same colours as everywhere, no theme of its own ---------- */
 /* chess words: underlined the first time on a page, a tap shows what it means */
 .term { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: help;
-  color: var(--accent); text-decoration: underline dotted 2px var(--accent); text-underline-offset: 4px; }  /* green and a clear dotted line (owner, 30 Nov: too faint) */
+  color: var(--accent); text-decoration: none; padding-bottom: 4px;
+  /* green, with round dots that always fill the whole word, end to end (owner, 30 Nov: too faint, then "incomplete") */
+  background: radial-gradient(circle, var(--accent) 1.1px, transparent 1.5px) 0 100% / 5px 4px round no-repeat; }
+.term-wrap { white-space: nowrap; }  /* the word and the full stop or comma after it stay on one line */
 .term:hover, .term:focus-visible { color: var(--accent); outline: none; }
 .term-pop { position: fixed; z-index: 2147483646; padding: 10px 12px; border-radius: 12px; background: var(--raised, var(--surface));
   border: 1px solid var(--line); box-shadow: var(--shadow, 0 6px 24px rgba(0,0,0,.25)); color: var(--text); font-size: 13.5px;
