@@ -127,6 +127,7 @@ def home():
         "patterns": [{"pattern": p, "times": n, "per_game": round(n / len(checked), 2),
                       "recent": round(recent_counts[p] / len(recent), 2)} for p, n in counts.most_common(4)],
         "rating_change": rating_change(games, player, rapid["time_class"]) if rapid else None,
+        "ratings": ratings(games, player),
         "pieces_per_game": round(sum(lost) / len(lost), 2) if lost else 0,
         "pieces_last20": round(sum(lost[-20:]) / len(lost[-20:]), 2) if lost else 0,
         "trend": trend, "trend_window": window,
@@ -166,6 +167,19 @@ def you_vs_you(checked, moves, player, now=None, size=20):
         return {"games": len(gs), "pieces": round(sum(lost) / len(gs), 1), "moments": round(sum(keys) / len(gs), 1),
                 "wins": round(100 * wins / len(gs))}
     return {"now": {**score(a), "label": label[0]}, "then": {**score(b), "label": label[1]}}
+
+
+def ratings(games, player, top=2):
+    """Your ratings in the kinds of game you play most, most played first (owner, 30 Nov: the ratings come first on
+    Home, the one you play most, then the next): rating, its month's change, and your results in that kind."""
+    kinds = collections.Counter(g["time_class"] for g in games)
+    out = []
+    for kind, n in kinds.most_common(top):
+        mine = [g for g in games if g["time_class"] == kind]  # newest first
+        res = collections.Counter(_result(g, _side(g, player)[0]) for g in mine)
+        out.append({"kind": kind, "games": n, "rating": mine[0][_side(mine[0], player)[0]]["rating"],
+                    "change": rating_change(games, player, kind), "results": dict(res)})
+    return out
 
 
 def rating_change(games, player, time_class, days=30, now=None):

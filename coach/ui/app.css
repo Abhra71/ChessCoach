@@ -632,7 +632,7 @@ a.tile:hover { filter: brightness(1.05); }
 .home-vs svg { color: var(--muted); }
 .askpill { margin-top: 14px; background: var(--surface); border-radius: 16px; padding: 8px 10px; }
 .askpill .field { background: transparent; }
-@media (max-width: 900px) { .home-cards { grid-template-columns: 1fr; } .home-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .home-vs { flex-wrap: wrap; gap: 12px; } }
+@media (max-width: 900px) { .home-cards { grid-template-columns: 1fr; } .home-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } .home-vs { flex-wrap: wrap; gap: 12px; } }
 .kw-more { background: none; border: 0; padding: 0; margin-top: 2px; color: var(--muted, #a6a19a); cursor: pointer; font: inherit; font-size: 12.5px; text-decoration: underline; }
 /* the coach's bubble in the app, the calm way: warm grey, soft, no outline */
 .kw-coach.kw-app .kw-box { background: #3a3733; border: 0; border-radius: 14px; }

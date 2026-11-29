@@ -1951,11 +1951,19 @@ async function home() {
   const hour = new Date().getHours(), hello = hour >= 5 && hour < 12 ? "Good morning" : hour >= 12 && hour < 18 ? "Good afternoon" : "Good evening";  // the coaches' rule: evening until 5 am
   const f = h.focus, last = h.last_game, r = h.results || {}, pr = h.practice || {};
   const better = h.pieces_last20 < h.pieces_per_game;
-  const played = (r.win || 0) + (r.loss || 0) + (r.draw || 0) || 1, pct = n => (100 * (n || 0) / played).toFixed(1);
   const rc = h.rating_change;
   const arrow = (good, text) => `<span class="trend ${good ? "good" : "bad"}">${svg(good ? "down" : "up")}${text}</span>`;
   // pictures and numbers, not sentences (22 Oct, the approved mockup): three cards, small tiles, one green button
-  const d = h.daily || {}, tiles = h.patterns.slice(0, 3), v = h.you_vs_you;
+  const d = h.daily || {}, v = h.you_vs_you;
+  // your ratings first, the kind you play most, then the next (owner, 30 Nov: the rating read as the least important
+  // thing), then your habits; four or five tiles in all
+  const rates = (h.ratings || []).length ? h.ratings : (h.rating ? [{ kind: h.rating_class, rating: h.rating, change: rc, results: r }] : []);
+  const tiles = h.patterns.slice(0, 3);
+  const rateTile = x => { const q = x.results || {}, n = (q.win || 0) + (q.loss || 0) + (q.draw || 0) || 1, p = k => (100 * (q[k] || 0) / n).toFixed(1);
+    return `<div class="box tile" title="${cap(x.kind || "")} rating · ${q.win || 0} won, ${q.draw || 0} drawn, ${q.loss || 0} lost">
+        <div class="row spread"><b class="num">${roll(x.rating)}</b>${x.change ? `<span class="${x.change > 0 ? "up-good" : "up-bad"} small">${x.change > 0 ? "+" : ""}${x.change}</span>` : ""}</div>
+        <div class="wld"><i class="w" style="width:${p("win")}%"></i><i class="d" style="width:${p("draw")}%"></i><i class="l" style="width:${p("loss")}%"></i></div>
+        <span class="muted small">${esc(x.kind || "rating")}</span></div>`; };
   // good or bad decides the colour; rising (more wins) or falling (fewer pieces lost) decides the arrow
   const trend = (good, text, rises = false) => `<span class="${good ? "up-good" : "up-bad"}">${svg(good === rises ? "up" : "down")}${text}</span>`;
   const short = { "left a piece hanging": "hanging", "walked into a fork or trick": "forks", "missed a free capture": "missed takes",
@@ -2003,14 +2011,11 @@ async function home() {
         <span class="muted small">pieces lost a game</span>
         <span class="${btn("practice")}">Practise</span></a>` : ""}
     </div>
-    <div class="home-tiles rise" ${h.games ? "" : "hidden"}>
+    <div class="home-tiles rise" ${h.games ? "" : "hidden"} style="grid-template-columns:repeat(${rates.length + tiles.length}, minmax(0, 1fr))">
+      ${rates.map(rateTile).join("")}
       ${tiles.map(p => { const [icon] = HABIT[p.pattern] || ["hang"], fewer = p.recent <= p.per_game;
         return `<a class="box tile" href="#/practice/${encodeURIComponent(p.pattern)}" title="${esc((HABIT[p.pattern] || [])[1] || p.pattern)}: practise it">
           ${svg(icon)}<b class="num">${roll(p.times)}</b><span class="muted small">${esc(short[p.pattern] || p.pattern)} ${trend(fewer, "")}</span></a>`; }).join("")}
-      <div class="box tile" title="${cap(h.rating_class || "")} rating · ${r.win || 0} won, ${r.draw || 0} drawn, ${r.loss || 0} lost">
-        <div class="row spread"><b class="num">${h.rating ? roll(h.rating) : "–"}</b>${rc ? `<span class="${rc > 0 ? "up-good" : "up-bad"} small">${rc > 0 ? "+" : ""}${rc}</span>` : ""}</div>
-        <div class="wld"><i class="w" style="width:${pct(r.win)}%"></i><i class="d" style="width:${pct(r.draw)}%"></i><i class="l" style="width:${pct(r.loss)}%"></i></div>
-        <span class="muted small">${esc(h.rating_class || "rating")}</span></div>
     </div>
     ${v ? `<div class="home-vs rise" title="${esc(v.now.label)} against ${esc(v.then.label.toLowerCase())}">
       <span class="muted small">You vs you</span>
