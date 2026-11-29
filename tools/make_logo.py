@@ -3,7 +3,7 @@
 The owner's design (29 Nov 2026): K and B big, framing the word; NIGHT and CLU smaller between them, the whole word on
 an arch (rising through the middle, coming down at the ends); a mixture of many colours (purple, orange, gold, green,
 a touch of red) so it pops out from the app's own colours, with dark edges, a shine on top and a soft shadow.
-Every letter is moved, scaled and tilted along the arch in its own outline (no SVG transforms), so one colour sweep
+Every letter is moved and scaled onto the arch (upright) in its own outline (no SVG transforms), so one colour sweep
 runs across the whole word.
 
 Run: python -I tools/make_logo.py <Cinzel[wght].ttf> coach/ui/club-logo.svg   (needs fontTools; the font isn't shipped)
@@ -59,8 +59,8 @@ for p in row:
     # glyph units -> screen: centre the letter on (0, 0), scale and flip, tilt by a, then move to (cx, cy)
     gx = p["xmin"] + p["w"] / s / 2         # the glyph's own horizontal centre
     gy = CAP / 2                            # and its middle height
-    cos, sin = math.cos(a), math.sin(a)
-    # M = T(cx,cy) . R(a) . S(s,-s) . T(-gx,-gy)
+    cos, sin = 1.0, 0.0  # letters stay upright: only their height follows the arch (owner, 29 Nov)
+    # M = T(cx,cy) . S(s,-s) . T(-gx,-gy)
     xx, xy = cos * s, sin * s               # where glyph x goes
     yx, yy = sin * s, -cos * s              # where glyph y goes (flipped)
     dx = cx - (xx * gx + yx * gy)
