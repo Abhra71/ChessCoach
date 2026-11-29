@@ -1585,7 +1585,7 @@ def warm_voice():
 def start():
     """Start the server and the update loop in the background. Returns the server, or None if already running."""
     LOGBOOK.mkdir(parents=True, exist_ok=True)
-    handler = RotatingFileHandler(LOGBOOK / "service.log", maxBytes=200_000, backupCount=1)
+    handler = RotatingFileHandler(LOGBOOK / "service.log", maxBytes=200_000, backupCount=1, encoding="utf-8")  # the coaches' curly quotes
     handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
     log.addHandler(handler)
     log.setLevel(logging.INFO)

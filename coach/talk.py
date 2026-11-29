@@ -59,6 +59,8 @@ RULES = (
 ABOUT = {
     "made_by": "Abhra Chakraborty, one person working alone; free forever, no account, no ads",
     "coaches": {"Maya": "your games, reviews, practice and Home", "Viktor": "your progress, plan, course, level and Train"},
+    "the_club": "Knightwise is the app; the Knight Club is the chess club inside it that Maya and Viktor run together, "
+                "and the player is its newest member (Meet your coaches tells their stories)",
     "what_they_can_do_by_voice": "open any page, review a game by its opponent or how recent it is, rematch it, say next or "
                                  "back in a review, prep against a chess.com player, and on chess.com show the way with a red ring",
     "fair_play": "completely off during a game against a real person",
