@@ -132,27 +132,37 @@ async function vfxLogo(holder, svgText, big) {
     sprites.push({ sp, big: big1, x: footX, y: footY, h: bb.height * scale });
   }
 
-  // effects: a shockwave on the whole logo, a glow, light rays behind it
-  const shock = new F.ShockwaveFilter({ center: { x: 0, y: 0 }, speed: 520, amplitude: 22, wavelength: 90, brightness: 1.15, radius: -1, time: 9 });
-  const glow = new F.GlowFilter({ distance: 14, outerStrength: 0, innerStrength: 0, color: 0xffd98a, quality: 0.3 });
-  logo.filters = [glow, shock];
-  // a burst of light behind the logo: a soft warm glow drawn once, then grown and faded
-  const glowCv = document.createElement("canvas"); glowCv.width = glowCv.height = 256;
-  const gx = glowCv.getContext("2d"), grad = gx.createRadialGradient(128, 128, 0, 128, 128, 128);
-  grad.addColorStop(0, "rgba(255,226,150,.95)"); grad.addColorStop(.35, "rgba(255,160,90,.45)"); grad.addColorStop(1, "rgba(160,80,255,0)");
-  gx.fillStyle = grad; gx.fillRect(0, 0, 256, 256);
-  const burst = new PIXI.Sprite(PIXI.Texture.from(glowCv)); burst.anchor.set(.5);  // normal blending: "add" on a see-through canvas shows nothing
-  burst.x = PAD + W / 2; burst.y = PAD + H * .55; burst.alpha = 0; burst.scale.set(.2);
-  app.stage.addChildAt(burst, 0);
+  // effects: a shockwave on the whole logo and a bloom (light spilling from its bright colours), set to nothing at first
+  const shock = new F.ShockwaveFilter({ center: { x: 0, y: 0 }, speed: 520, amplitude: 18, wavelength: 90, brightness: 1.1, radius: -1, time: 9 });
+  const bloom = new F.AdvancedBloomFilter({ threshold: 0.42, bloomScale: 0, brightness: 1, blur: 5, quality: 5 });
+  logo.filters = [shock];
+  app.stage.filters = [bloom]; app.stage.filterArea = app.screen;  // the bloom on the whole scene: no edge to cut it
   app.ticker.add(t => { shock.time += 0.016 * t.deltaTime; });
   const wave = (x, y) => { shock.center = { x: x + PAD, y: y + PAD }; shock.time = 0; };
+  // behind the logo: a soft warm light and slowly turning rays, both hidden until the finale
+  const soft = (size, stops) => { const c = document.createElement("canvas"); c.width = c.height = size;
+    const g = c.getContext("2d"), r = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    stops.forEach(([o, col]) => r.addColorStop(o, col)); g.fillStyle = r; g.fillRect(0, 0, size, size); return PIXI.Texture.from(c); };
+  const cx = PAD + W / 2, cy = PAD + H * .55;
+  const burst = new PIXI.Sprite(soft(256, [[0, "rgba(255,232,170,.85)"], [.4, "rgba(255,170,110,.32)"], [1, "rgba(150,90,255,0)"]]));
+  burst.anchor.set(.5); burst.x = cx; burst.y = cy; burst.alpha = 0; burst.scale.set(.2);
+  const rays = new PIXI.Container(); rays.x = cx; rays.y = cy; rays.alpha = 0;
+  const RAYS = 14, LEN = W * .62;
+  for (let i = 0; i < RAYS; i++) {
+    const a = i / RAYS * Math.PI * 2, w = 0.07 + (i % 3) * 0.025;
+    const r = new PIXI.Graphics().poly([0, 0, Math.cos(a - w) * LEN, Math.sin(a - w) * LEN, Math.cos(a + w) * LEN, Math.sin(a + w) * LEN])
+      .fill({ color: i % 2 ? 0xffe3a8 : 0xd9b8ff, alpha: 0.16 });
+    rays.addChild(r);
+  }
+  const rayFade = new PIXI.Sprite(soft(256, [[0, "rgba(0,0,0,1)"], [.55, "rgba(0,0,0,.6)"], [1, "rgba(0,0,0,0)"]]));  // rays fade outwards
+  rayFade.anchor.set(.5); rayFade.width = rayFade.height = LEN * 2; rays.addChild(rayFade); rays.mask = rayFade;
+  app.stage.addChildAt(burst, 0); app.stage.addChildAt(rays, 0);
+  app.ticker.add(t => { rays.rotation += 0.0025 * t.deltaTime; });
 
-  // a light sweep across the letters only (the letters themselves are its mask)
-  const sweep = new PIXI.Graphics();
-  for (let i = 0; i < 18; i++) sweep.rect(i * 4, 0, 4, H * 1.6).fill({ color: 0xffffff, alpha: Math.sin(i / 17 * Math.PI) * 0.75 });
-  sweep.skew.x = -0.45; sweep.blendMode = "add"; sweep.y = -H * .3; sweep.x = -120;
-  const maskBox = new PIXI.Container(); sprites.forEach(s => { const m = new PIXI.Sprite(s.sp.texture); m.scale.copyFrom(s.sp.scale); m.pivot.copyFrom(s.sp.pivot); m.x = s.x; m.y = s.y; maskBox.addChild(m); });
-  logo.addChild(maskBox); logo.addChild(sweep); sweep.mask = maskBox;
+  // the shine: a white copy of each letter flashes in turn, left to right, so the light only ever touches the letters
+  const shines = sprites.map(s => { const c = new PIXI.Sprite(s.sp.texture); c.scale.set(1 / RES); c.pivot.copyFrom(s.sp.pivot);
+    c.x = s.x; c.y = s.y; c.tint = 0xffffff; c.alpha = 0; c.filters = [new F.ColorOverlayFilter({ color: 0xffffff, alpha: 1 })];
+    logo.addChild(c); return { c, x: s.x }; }).sort((a, b) => a.x - b.x);
 
   // the timeline
   const tl = createTimeline({ autoplay: true });
@@ -172,11 +182,12 @@ async function vfxLogo(holder, svgText, big) {
   // the finale starts as the last letter settles (the timeline's own length, from the delays above)
   const lastSmall = 380 + Math.max(0, smalls.length - 1) * 55 + 380, lastBig = (bigs.length - 1) * 140 + 700;
   await new Promise(r => setTimeout(r, Math.max(lastSmall, lastBig)));
-  // the finish: glow pulse, rays, the sweep
-  animate(glow, { outerStrength: [0, 2.6, 0.8], duration: 1100, ease: "inOut(2)" });
-  animate(burst, { alpha: [0, big ? 0.9 : 0.55, 0], duration: 1300, ease: "inOut(2)" });
-  animate(burst.scale, { x: [.2, (W / 256) * 1.4], y: [.2, (H / 256) * 2.2], duration: 1300, ease: "out(3)" });
-  animate(sweep, { x: [-120, W + 120], duration: 900, ease: "inOut(2)" });
+  // the finale: the bloom swells and settles, light and rays open behind, a shine runs through the letters
+  animate(bloom, { bloomScale: [0, 1.5, 0.35], duration: 1400, ease: "inOut(2)" });
+  animate(burst, { alpha: [0, big ? 0.75 : 0.45, 0], duration: 1500, ease: "inOut(2)" });
+  animate(burst.scale, { x: [.3, (W / 256) * 1.2], y: [.3, (H / 256) * 1.9], duration: 1500, ease: "out(3)" });
+  animate(rays, { alpha: [0, big ? 0.9 : 0.5, 0], duration: 2200, ease: "inOut(2)" });
+  shines.forEach((sh, i) => animate(sh.c, { alpha: [0, 0.55, 0], duration: 420, delay: i * 45, ease: "inOut(2)" }));
   if (big) burstSparks(app, PAD + W / 2, PAD + H * .55, W);  // in the same canvas: a second WebGL canvas can fail
   holder.classList.add("vfx-on");
   return { app, center: { x: PAD + W / 2, y: PAD + H * .55 } };
@@ -186,20 +197,21 @@ async function vfxLogo(holder, svgText, big) {
 function burstSparks(app, x, y, W) {
   const COLOURS = [0xa14bff, 0xff6a3d, 0xffb63b, 0x7fd24a, 0x2fc4b2, 0xe8406a, 0xfff2c2];
   const parts = [];
-  for (let i = 0; i < 60; i++) {
-    const g = new PIXI.Graphics(), r = 1.2 + Math.random() * 2.2;
-    if (i % 3) g.circle(0, 0, r).fill(COLOURS[i % COLOURS.length]); else g.star(0, 0, 4, r * 2.2, r * .7).fill(COLOURS[i % COLOURS.length]);
-    const a = Math.random() * Math.PI * 2, v = 1.4 + Math.random() * 3.2;
-    g.x = x + (Math.random() - .5) * W * .6; g.y = y;
-    parts.push({ g, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1.6, life: 1, spin: (Math.random() - .5) * .3 });
+  for (let i = 0; i < 34; i++) {  // fewer, smaller, twinkling: a sprinkle, not a spray
+    const g = new PIXI.Graphics(), r = 0.9 + Math.random() * 1.6;
+    if (i % 2) g.circle(0, 0, r).fill(COLOURS[i % COLOURS.length]); else g.star(0, 0, 4, r * 2.4, r * .6).fill(COLOURS[i % COLOURS.length]);
+    const a = -Math.PI / 2 + (Math.random() - .5) * 2.4, v = 0.9 + Math.random() * 2.2;  // mostly upwards, then they drift down
+    g.x = x + (Math.random() - .5) * W * .8; g.y = y + (Math.random() - .5) * 20;
+    parts.push({ g, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, spin: (Math.random() - .5) * .2, tw: Math.random() * 6 });
     app.stage.addChild(g);
   }
   const tick = t => {
     let alive = 0;
     for (const p of parts) {
       if (p.life <= 0) continue;
-      p.vy += 0.07 * t.deltaTime; p.vx *= 0.985; p.g.x += p.vx * t.deltaTime; p.g.y += p.vy * t.deltaTime;
-      p.g.rotation += p.spin; p.life -= 0.011 * t.deltaTime; p.g.alpha = Math.max(0, p.life);
+      p.vy += 0.035 * t.deltaTime; p.vx *= 0.98; p.g.x += p.vx * t.deltaTime; p.g.y += p.vy * t.deltaTime;
+      p.tw += 0.25 * t.deltaTime; p.g.scale.set(0.7 + Math.abs(Math.sin(p.tw)) * 0.6);
+      p.g.rotation += p.spin; p.life -= 0.0085 * t.deltaTime; p.g.alpha = Math.max(0, p.life);
       if (p.life > 0) alive++;
     }
     if (!alive) { app.ticker.remove(tick); parts.forEach(p => p.g.destroy()); }
