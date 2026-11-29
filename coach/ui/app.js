@@ -2012,13 +2012,12 @@ async function home() {
     </div>
     <div class="home-tiles rise" ${h.games ? "" : "hidden"} style="grid-template-columns:repeat(${rates.length + tiles.length}, minmax(0, 1fr))">
       ${rates.map(rateTile).join("")}
-      ${tiles.map(p => { const [icon] = HABIT[p.pattern] || ["hang"], fewer = p.recent <= p.per_game;
+      ${tiles.map(p => { const [icon] = HABIT[p.pattern] || ["hang"], fewer = p.recent < p.per_game, moved = h.games > 20 && p.recent !== p.per_game;
         return `<a class="box tile" href="#/practice/${encodeURIComponent(p.pattern)}" title="${esc((HABIT[p.pattern] || [])[1] || p.pattern)}: practise it">
-          ${svg(icon)}<b class="num">${roll(p.times)}</b><span class="muted small">${esc(short[p.pattern] || p.pattern)} ${trend(fewer, fewer ? " fewer lately" : " more lately")}</span></a>`; }).join("")}
+          ${svg(icon)}<b class="num">${roll(p.times)}</b><span class="muted small">${esc(short[p.pattern] || p.pattern)} ${moved ? trend(fewer, fewer ? " fewer lately" : " more lately") : ""}</span></a>`; }).join("")}
     </div>
     ${v ? `<div class="home-vs rise" title="${esc(v.now.label)} against ${esc(v.then.label.toLowerCase())}">
       <span class="muted small">You vs you</span>
-      <span title="Pieces given away a game">${svg("hang")}<b class="num">${v.now.pieces}</b>${trend(v.now.pieces <= v.then.pieces, v.then.pieces)}</span>
       <span title="Games won">${svg("medal")}<b class="num">${v.now.wins}%</b>${trend(v.now.wins >= v.then.wins, v.then.wins + "%", true)}</span>
       <span title="Key moments a game">${svg("bolt")}<b class="num">${v.now.moments}</b>${trend(v.now.moments <= v.then.moments, v.then.moments)}</span></div>` : ""}
     <div class="askpill" id="askbox"></div>`;

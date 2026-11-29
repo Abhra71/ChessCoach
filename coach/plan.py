@@ -215,7 +215,11 @@ def signals(home, games, moves, player):
     out["opening_trouble"] = round(100 * early / len(last20)) if last20 else 0
     res = [insights._result(g, insights._side(g, player)[0]) for g in checked[:5]]
     out["losses"] = res.count("loss")
-    out["stuck"] = bool(home.get("focus")) and (home.get("pieces_last20") or 0) >= 0.85 * (home.get("pieces_per_game") or 0) > 0
+    # the habit's own numbers, last 20 games against all (owner, 30 Nov: the coach said "3.0 a game" for forks, which
+    # was the pieces lost, while Home showed 4 forks in 2 games); only with a "before" to compare: more than 20 games
+    mine = next((p for p in home.get("patterns") or [] if p.get("pattern") == (home.get("focus") or {}).get("pattern")), None)
+    out["stuck"] = bool(mine) and len(checked) > 20 and mine["recent"] >= 0.85 * mine["per_game"] > 0
+    out["stuck_rates"] = (mine["recent"], mine["per_game"]) if mine else None
     out["active"] = sum(1 for g in checked if g["end_time"] >= time.time() - 7 * 86400)
     return out
 
@@ -362,7 +366,7 @@ def _novelty(home=None, games=None, moves=None, engine=None, today=None, rng=Non
         theme = fresh(THEMES_FOR.get(focus, []))
         if theme:
             return tactic(theme, rating, rng, fill("stuck", pattern_cap=focus[0].upper() + focus[1:],
-                                                     lately=home.get("pieces_last20"), before=home.get("pieces_per_game")))
+                                                     lately=s["stuck_rates"][0], before=s["stuck_rates"][1]))
     if s["active"] >= 3:
         theme = fresh(ROTATION)
         if theme:
