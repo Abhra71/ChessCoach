@@ -46,8 +46,8 @@ because every game brings new echoes.
 | **A. Your games × master games** | "Your move 7: Capablanca reached this exact position in 1921." From the masters database (section 7) | Never: every game brings new ones | ~35% |
 | **B. Your games × famous ideas** | "That back-rank mate you found: Adams–Torre, 1920, is the most famous one ever played." (section 8) | Rarely: ~150 tagged games | ~15% |
 | **C. Your own story** | Firsts, anniversaries, rivals, records, comebacks, seasons (section 11) | Never: computed from your data | ~25% |
-| **D. History** | On this day, opening stories, World Championships live (sections 9 and 10) | Slowly: grows each release | ~10% |
-| **E. The coaches** | Memories, arcs, small stories, how they met (sections 3 to 5) | Slowly: written in batches | ~15% |
+| **D. History** | On this day, opening stories (sections 9 and 10) | Written up front for 3 years (section 17) | ~10% |
+| **E. The coaches** | Memories, arcs, small stories, how they met (sections 3 to 5) | Written up front for 3 years (section 17) | ~15% |
 
 For a player who plays every day that's one beat a day for years, mostly from A and C, with a coach memory about once a
 week. For a player who opens the app twice a week, the best one waiting is told; the rest wait or quietly expire
@@ -286,7 +286,7 @@ From the openings' Wikipedia articles (research 29 Nov; [S] = to check):
 for every month, for example: 16 Feb 1906 Vera Menchik born; 2 Mar 1948 the championship tournament begins in The
 Hague; 14 May 1836 Steinitz born; 18 Jul 1978 Karpov–Korchnoi begins in Baguio; 10 Aug 2005 Praggnanandhaa born in
 Chennai (Maya: "my city again"); 16 Sep 1927 Capablanca–Alekhine begins in Buenos Aires; 16 Dec 1935 Euwe takes the
-title. Target: one for every week of the year (52+), then a second layer for year two.
+title. Target: about 160 dates written up front, so each of a player's first three years has its own (section 17).
 
 ---
 
@@ -387,3 +387,30 @@ It lives beside Meet your coaches (which becomes its first page).
 2. Research round 2: famous fork / double-attack games; 22 more on-this-day dates; check every † and [S].
 3. Then building, in this order: the master-game echoes (A) and your own story (C) first (pure code, the biggest
    share); then the getting-to-know-you questions; then the memories and arcs; the Club Journal with step 4.
+
+---
+
+## 17. Built to last: the 3-year content pack (owner, 29 Nov 2026)
+
+The owner develops Knightwise for a year or two, then keeps it in **maintenance mode**. So:
+- **Everything written is written up front**, before maintenance mode, enough for a player who opens Knightwise most
+  days to enjoy it for **3 years**. Nobody has to add events or stories every month.
+- **The app never promises new content** ("new stories every month", "coming soon"): checked 29 Nov, none anywhere.
+- **The computed stories carry the rest forever:** your games matched to master games, and your own story. They need
+  no writing, and the more a player plays, the more they get.
+- **When a written pool runs out**, the app simply leans on the computed stories; nothing looks empty or broken.
+- **docs/CONTENT-LOG.md** (written by `tools/content_runway.py`) counts every pool and how many months it lasts at the
+  app's pace. It's the to-do list until every pool reaches 36 months.
+
+| Pool | Today | For 3 years | How it lasts |
+|---|---|---|---|
+| Chess words | 33 | ~175 (layers 1-3) | one every few days, tied to reasons first |
+| On this day | 23 | ~160 dates | each date once per year: a different event each year |
+| Coach memories (once) | 7 in the app, 50 in this bible | ~80 (Viktor 45, Maya 35) | at their moment, a week apart per coach |
+| Coaches' small stories (repeat) | 18 | ~120 (60 each) | never the same within 6 months |
+| Famous games by idea | 35 researched | ~150 | ~10 per idea |
+| Opening stories | 24 | ~40 | the first time you play each opening |
+| Arcs | 3 outlined | 5 | months each, unlocked by progress |
+| Club milestones | 5 | ~10 (two and three years in, 500 and 1,000 games) | spread over years |
+| Getting-to-know-you questions | 7 + 7 samples | ~40 | weekly, then monthly |
+
