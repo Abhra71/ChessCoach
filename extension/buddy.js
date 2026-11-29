@@ -75,7 +75,7 @@
     const look = window.KWRig && KWRig.has(s.coach) ? KWRig.figure(s.coach, s.pose || s.mood, (s.lines || []).join(" "))
       : KnightwiseFaces.figure(s.coach, s.pose || s.mood);  // the coaches from the owner's pictures (rig.js), else drawn
     const face = `<button class="kw-char" title="${esc(s.name)}, your Knightwise coach">${look}</button>`;
-    box.innerHTML = open ? `${face}
+    const html = open ? `${face}
       <div class="kw-box" role="status">
         <div class="kw-head"><b>${esc(s.name)}${KnightwiseFaces.flag ? KnightwiseFaces.flag(s.coach) : ""}</b><span>${esc(s.role || "Knightwise coach")}</span>
           ${s.talk_ready && !s.talking ? `<button class="kw-speak" title="Talk with ${esc(s.name)}: click, speak, then click Stop">🎙 Talk</button>` : ""}
@@ -97,6 +97,8 @@
         ${full ? `<button class="kw-feedback" title="Tell us what went wrong or what was confusing">Send feedback</button>`
           : `<button class="kw-more" title="Everything ${esc(s.name)} said, the other buttons and Ask">More</button>`}
       </div>` : `${face}<button class="kw-tab">${esc(s.name)}</button>`;
+    const key = `${s.coach}|${(s.lines || []).join(" ")}`;  // same coach, same message: the same figure (its gesture already played)
+    if (window.KWRig) KWRig.redraw(box, html, key); else box.innerHTML = html;
     const mo = box.querySelector(".kw-more");
     if (mo) mo.onclick = () => { said = { ...said, more: true }; render(true); };
     const rep = box.querySelector(".kw-report");  // an AI answer that was wrong: the feedback form (22 Oct)
@@ -364,7 +366,7 @@
       : KnightwiseFaces.figure(said.coach, said.pose || "explain");
     const face = `<button class="kw-char" title="${esc(said.name)}">${look}</button>`;
     box.className = "kw-coach open";
-    box.innerHTML = `${face}<div class="kw-box kw-warm" role="status">
+    const html = `${face}<div class="kw-box kw-warm" role="status">
       <div class="kw-head"><b>${esc(said.name)}</b><span>Warm-up · ${warm.i + 1} of ${warm.items.length}</span><button class="kw-x" title="Stop the warm-up">–</button></div>
       <p>${esc(warm.msg || x.intro)}</p>
       <div class="kw-mini">${cells}</div>
@@ -372,6 +374,8 @@
       ${warm.done ? `<div class="kw-actions"><button data-wnext class="kw-best">${warm.i + 1 < warm.items.length ? "Next position" : "Done: go and play"}</button></div>`
         : warm.tries >= 3 ? `<div class="kw-actions"><button data-wshow>Show me</button></div>` : ""}
     </div>`;
+    const key = `${said.coach}|warm-${warm.i}`;  // the same Maya for a whole position
+    if (window.KWRig) KWRig.redraw(box, html, key); else box.innerHTML = html;
     box.querySelector(".kw-x").onclick = () => { warm = null; fold(); };
     box.querySelector(".kw-char").onclick = () => { warm = null; fold(); };
     box.querySelectorAll("[data-sq]").forEach(b => b.onclick = () => warmClick(b.dataset.sq));

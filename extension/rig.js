@@ -140,6 +140,16 @@ const KWRig = (() => {
     pending = true;
     requestAnimationFrame(() => { pending = false; wake(); });
   }).observe(document.documentElement, { childList: true, subtree: true });
-  return { figure, face, wake, heard, has: coach => COACHES.includes(coach) };
+  // Redraw a coach box but keep its figure when it's the same one (owner, 30 Nov: every click in the warm-up rebuilt
+  // Maya, and the box looked like it reloaded). key: what the figure shows (coach, pose, message)
+  function redraw(box, html, key) {
+    const old = box.querySelector(".kw-char");
+    box.innerHTML = html;
+    const neu = box.querySelector(".kw-char");
+    if (!neu) return;
+    if (old && old.dataset.k === key) { old.title = neu.title; old.className = neu.className; neu.replaceWith(old); }
+    else neu.dataset.k = key;
+  }
+  return { figure, face, wake, heard, redraw, has: coach => COACHES.includes(coach) };
 })();
 window.KWRig = KWRig;

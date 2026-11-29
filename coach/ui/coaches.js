@@ -32,7 +32,7 @@ const Coach = (() => {
     const fresh = key !== figKey && !waved.has(key); figKey = key; waved.add(key);
     const look = window.KWRig && KWRig.has(s.coach) ? KWRig.figure(s.coach, fresh || sit === "thinking" ? sit : "calm") : KnightwiseFaces.figure(s.coach, sit);
     const face = `<button class="kw-char" title="${esc(who.name)}">${look}</button>`;
-    box.innerHTML = open ? `${face}<div class="kw-box" role="status">
+    const html = open ? `${face}<div class="kw-box" role="status">
         <div class="kw-head"><a class="kw-name" href="#/coaches" title="Meet your coaches"><b>${esc(who.name)}${KnightwiseFaces.flag ? KnightwiseFaces.flag(COACHES[s.coach] ? s.coach : "maya") : ""}</b></a><span>${esc(who.role)}</span>
           ${TALK && !s.talking ? `<button class="kw-speak" title="Talk with ${esc(who.name)}: click, speak, then click Stop">🎙 Talk</button>` : ""}
           <button class="kw-x" title="Fold away">–</button></div>
@@ -42,7 +42,7 @@ const Coach = (() => {
           `<button data-i="${i}">${esc(a.label)}</button>`).join("")}</div>` : ""}
         ${!more && (s.lines.length > 1 || (s.actions || []).length > 1 || brief(s.lines[0] || "") !== (s.lines[0] || "")) ? `<button class="kw-more" title="Show everything">More</button>` : ""}
       </div>` : `${face}<button class="kw-tab">${esc(who.name)}</button>`;
-    if (window.KWRig) KWRig.wake(box);
+    if (window.KWRig) { KWRig.redraw(box, html, key); KWRig.wake(box); } else box.innerHTML = html;  // the same coach stays on More, fold, open
     box.querySelector(".kw-char").onclick = () => open ? fold() : (render(true), talk());
     const tab = box.querySelector(".kw-tab");
     if (tab) tab.onclick = () => { render(true); talk(); };
