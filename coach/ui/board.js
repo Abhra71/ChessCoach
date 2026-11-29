@@ -37,10 +37,15 @@ const Board = (() => {
     const text = a.label || k.label, w = text.length * 1.55 + 2.4;
     // kept inside the board: "You played" on the a- or h-file was cut off at the edge (27 Oct, the owner's 1.0 run);
     // slid along its arrow off the move's badge and the other labels (3 Nov: the ?? badge hid "Better")
-    const at = t => { const ty = sy + (hy - sy) * t;
-      const tx = Math.min(Math.max(sx + (hx - sx) * t, w / 2 + 0.3), 80 - w / 2 - 0.3);
+    const at = (t, side = 0) => {  // side: pushed off the arrow, for a short one the label would cover
+      const ty = Math.min(Math.max(sy + (hy - sy) * t + side * ux, 2.4), 77.6);
+      const tx = Math.min(Math.max(sx + (hx - sx) * t - side * uy, w / 2 + 0.3), 80 - w / 2 - 0.3);
       return { tx, ty, box: { x: tx - w / 2, y: ty - 2.1, w, h: 4.2 } }; };
-    const spot = [0.5, 0.35, 0.65, 0.22, 0.78].map(at).find(c => !taken.some(b => hits(c.box, b))) || at(0.5);
+    // a one- or two-square arrow (Qf7-g7) was hidden under its own label (owner, 30 Nov: "Better" there for nothing):
+    // its label goes beside it, above or below, so the arrow shows
+    const short = len < 24, off = short ? (Math.abs(uy) > 0.7 ? w / 2 + 1.2 : 4.4) : 0;
+    const tries = short ? [at(0.5, -off), at(0.5, off), at(0.2, -off), at(0.8, off)] : [0.5, 0.35, 0.65, 0.22, 0.78].map(t => at(t));
+    const spot = tries.find(c => !taken.some(b => hits(c.box, b))) || tries[0];
     const { tx, ty } = spot;
     taken.push(spot.box);
     return `<g class="arrow" opacity=".92">
