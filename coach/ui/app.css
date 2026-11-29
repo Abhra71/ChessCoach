@@ -603,6 +603,8 @@ th { text-transform: none; letter-spacing: 0; }
 /* Home, the calm way (22 Oct) */
 .home-head { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; }
 .home-head h1 { font-size: 22px; font-weight: 650; }
+.home-streak { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 18px; }
+.home-streak svg { width: 20px; height: 20px; color: #e9a23b; }
 .home-head .icon-btn { padding: 6px; color: var(--muted); } .home-head .icon-btn svg { width: 19px; height: 19px; }
 .home-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .hcard { display: flex; flex-direction: column; gap: 10px; padding: 14px; text-decoration: none; color: inherit; }
