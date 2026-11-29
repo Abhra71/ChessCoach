@@ -107,6 +107,7 @@ const Coach = (() => {
     if (r.quiet && !force) {  // nothing new: just the tab; opened, a small story of their own, and what the button is for
       const why = (said.actions[0] || {}).why;
       said.lines = [r.idle || "I'm here if you need anything.", ...(why ? [why] : [])];
+      said.pose = "calm";  // a story of their own is no news: no thumbs up for it (owner, 30 Nov), the mood is for real news
       return render(false);
     }
     const club = typeof clubMoment === "function" && clubMoment(r);
