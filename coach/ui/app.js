@@ -496,7 +496,7 @@ function shell(active, body) {
   $("#root").innerHTML = `
     <div class="shell">
       <aside class="side">
-        <div class="brand"><div class="brand-mark" style="color:var(--on-invert)">${svg("pawn")}</div><span>Knightwise</span></div>
+        <div class="brand"><div class="brand-mark"><img src="/ext/icon128.png" alt=""></div><span>Knightwise</span></div>
         <nav class="nav">${item("home", "Home", "home")}${item("games", "Games", "games")}${item("practice", "Practice", "practice")}${item("train", "Train", "barbell")}${item("plan", "Your plan", "plan")}${item("course", "Your course", "book")}${item("level", "Your level", "up")}${item("progress", "Progress", "progress")}</nav>
         <div class="side-foot" id="status" hidden></div>
         <a class="side-me" href="#/settings" title="Your chess.com account and settings"><span class="me-pic" id="mepic" data-avatar="${esc(picKey(STATUS))}">${mePic(STATUS)}</span>
@@ -2657,7 +2657,7 @@ function typeLines(el) {
 async function welcome() {
   $("#root").innerHTML = `<div class="onboard"><div class="scene"><div class="backdrop" id="backdrop"></div>
       <div class="typed"><span id="typed"></span><i class="caret"></i></div></div>
-    <aside class="panel"><div class="brand"><span class="mark">${svg("pawn")}</span>Knightwise
+    <aside class="panel"><div class="brand"><span class="mark"><img src="/ext/icon128.png" alt=""></span>Knightwise
       <button class="music" id="music" title="Music"></button></div><div class="card" id="card"></div>
       <p class="credit">Music: Satie, Gymnopédie No. 1, played by Michael Laucke, public domain</p></aside></div>`;
   const stops = [typeLines($("#typed")), welcomeMusic($("#music"))];
