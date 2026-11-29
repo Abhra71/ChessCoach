@@ -1956,9 +1956,9 @@ async function home() {
   // pictures and numbers, not sentences (22 Oct, the approved mockup): three cards, small tiles, one green button
   const d = h.daily || {}, v = h.you_vs_you;
   // your ratings first, the kind you play most, then the next (owner, 30 Nov: the rating read as the least important
-  // thing), then your habits; four or five tiles in all
+  // thing), then your habits
   const rates = (h.ratings || []).length ? h.ratings : (h.rating ? [{ kind: h.rating_class, rating: h.rating, change: rc, results: r }] : []);
-  const tiles = h.patterns.slice(0, 3);
+  const tiles = h.patterns.slice(0, Math.max(0, 4 - rates.length));  // four tiles in all (owner, 30 Nov)
   const rateTile = x => { const q = x.results || {}, n = (q.win || 0) + (q.loss || 0) + (q.draw || 0) || 1, p = k => (100 * (q[k] || 0) / n).toFixed(1);
     return `<div class="box tile" title="${cap(x.kind || "")} rating · ${q.win || 0} won, ${q.draw || 0} drawn, ${q.loss || 0} lost">
         <div class="row spread"><b class="num">${roll(x.rating)}</b>${x.change ? `<span class="${x.change > 0 ? "up-good" : "up-bad"} small">${x.change > 0 ? "+" : ""}${x.change}</span>` : ""}</div>
