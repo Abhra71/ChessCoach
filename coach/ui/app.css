@@ -28,6 +28,8 @@
 }
 
 * { box-sizing: border-box; }
+/* the Knight Club's gold (step 4): only the club's own moments wear it, the app keeps its look */
+:root { --club: #d1a23f; --club-hi: #f6dc8c; --club-deep: #8f6619; --club-ink: #1c1a16; }
 html, body { height: 100%; }
 body {
   margin: 0; background: var(--bg); color: var(--text);
@@ -1218,3 +1220,33 @@ a.pcard, a.pcard * { text-decoration: none; } a.pcard { color: inherit; } a.pcar
 .kw-app .kw-head { align-items: center; }
 .kw-app .kw-head span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 @media (max-width: 560px) { .meet-card { flex-direction: column; } }
+
+/* ---------- the Knight Club's card (step 4, 29 Nov): a story moment pops up with the crest and the gold ---------- */
+.club-card { position: fixed; top: 22px; left: 50%; z-index: 2147483644; width: min(460px, calc(100vw - 32px));
+  transform: translateX(-50%); padding: 16px 18px 16px; border-radius: 16px; overflow: hidden;
+  background: linear-gradient(160deg, #24211b, #171512 70%); color: #f4efe4;
+  border: 1.5px solid var(--club); box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 18px 50px rgba(0,0,0,.45), 0 0 24px color-mix(in srgb, var(--club) 30%, transparent);
+  animation: clubIn .55s cubic-bezier(.2, 1.2, .3, 1) both; }
+.club-card.leaving { animation: clubOut .26s ease-in both; }
+.club-card p { margin: 10px 0 0; line-height: 1.5; font-size: 15px; color: #efe9dc; }
+.club-top { display: flex; gap: 12px; align-items: center; }
+.club-top > div { flex: 1; min-width: 0; }
+.club-kind { font-size: 11.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+  background: linear-gradient(90deg, var(--club-hi), var(--club)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.club-who { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 14px; }
+.club-who > svg { width: 22px; height: 22px; border-radius: 50%; }
+.club-x { background: none; border: 0; color: #b9b1a1; font-size: 22px; line-height: 1; cursor: pointer; padding: 2px 6px; align-self: flex-start; }
+.club-x:hover { color: #fff; }
+.club-acts { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.club-btn { background: linear-gradient(180deg, var(--club-hi), var(--club)); color: var(--club-ink); border: 0; font-weight: 700; }
+.club-card .crest { flex: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,.5)); animation: crestIn .8s .1s cubic-bezier(.2, 1.4, .3, 1) both; }
+.club-shine { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, color-mix(in srgb, var(--club-hi) 22%, transparent) 50%, transparent 65%);
+  transform: translateX(-120%); animation: clubShine 1.4s .35s ease-out both; }
+@keyframes clubIn { from { opacity: 0; transform: translate(-50%, -24px) scale(.96); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+@keyframes clubOut { to { opacity: 0; transform: translate(-50%, -14px) scale(.97); } }
+@keyframes crestIn { from { opacity: 0; transform: scale(.6) rotate(-12deg); } to { opacity: 1; transform: none; } }
+@keyframes clubShine { to { transform: translateX(120%); } }
+@media (prefers-reduced-motion: reduce) { .club-card, .club-card .crest, .club-shine { animation: none; } }
+.club-head { display: flex; align-items: center; gap: 14px; justify-content: flex-start; }
+.club-head .club-kind { margin-bottom: 2px; }

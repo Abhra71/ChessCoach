@@ -495,7 +495,7 @@ function shell(active, body) {
         <div class="brand"><div class="brand-mark" style="color:var(--on-invert)">${svg("pawn")}</div><span>Knightwise</span></div>
         <nav class="nav">${item("home", "Home", "home")}${item("games", "Games", "games")}${item("practice", "Practice", "practice")}${item("train", "Train", "barbell")}${item("plan", "Your plan", "plan")}${item("course", "Your course", "book")}${item("level", "Your level", "up")}${item("progress", "Progress", "progress")}</nav>
         <div class="side-foot" id="status" hidden></div>
-        <a class="side-me" href="#/settings" title="Your chess.com account and settings"><span class="me-pic" id="mepic" data-pic="${esc(picKey(STATUS))}">${mePic(STATUS)}</span>
+        <a class="side-me" href="#/settings" title="Your chess.com account and settings"><span class="me-pic" id="mepic" data-avatar="${esc(picKey(STATUS))}">${mePic(STATUS)}</span>
           <span class="me-name" id="mename">${esc((STATUS && STATUS.player) || "")}</span></a>
         <div class="side-icons">
           <button id="sideset" class="${active === "settings" ? "on" : ""}" title="Settings">${svg("settings")}</button>
@@ -554,7 +554,7 @@ function paintStatus() {
   const icon = $("#synced");
   if (icon) { icon.title = text; icon.querySelector(".dot").className = `dot ${!s.phase || s.phase === "error" ? "bad" : busy ? "busy" : "ok"}`; }
   const me = $("#mename"); if (me && s.player && !me.textContent) me.textContent = s.player;
-  const pic = $("#mepic"); if (pic && pic.dataset.pic !== picKey(s)) { pic.dataset.pic = picKey(s); pic.innerHTML = mePic(s); }  // changed on chess.com
+  const pic = $("#mepic"); if (pic && pic.dataset.avatar !== picKey(s)) { pic.dataset.avatar = picKey(s); pic.innerHTML = mePic(s); }  // changed on chess.com
   const bar = document.querySelector(".box.checking");  // Home's own bar moves too (18 Nov: it stayed on 2 of 20)
   if (bar) {
     if (busy && !older && s.total) {

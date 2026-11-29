@@ -102,6 +102,12 @@ const Coach = (() => {
       said.lines = [r.idle || "I'm here if you need anything.", ...(why ? [why] : [])];
       return render(false);
     }
+    const club = typeof clubMoment === "function" && clubMoment(r);
+    if (club) {  // the Knight Club's own moment: on its card with the crest, said aloud (step 4, 29 Nov)
+      render(false); clubCard(club); talk();
+      if (first) remember(`kw-app-greeted-${section}`, today());
+      return;
+    }
     if (r.point) {  // something new for you: she comes up by herself, says it and points at it (23 Oct)
       render(true); talk(); if (r.point.route) setTimeout(() => typeof kwPoint === "function" && kwPoint(r.point.route), 300);
       if (first) remember(`kw-app-greeted-${section}`, today());
