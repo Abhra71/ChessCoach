@@ -334,12 +334,39 @@ HTMLMediaElement.prototype.play = function () {
   }
   return origPlay.apply(this, arguments);
 };
-// now and then a coach glances to one side and back, like someone waiting beside you
+// The coach's body language, worked out every frame (so it survives the coach box redrawing): a breath you can see
+// (shoulders up and down), a slow natural sway of the head, a glance to one side now and then (eyes first, then the
+// head follows a little; tweened with anime.js), and while they talk, a nod and lifted brows that follow the voice.
+const body = { gx: 0, turn: 0, t0: performance.now() };
 function glance() {
-  if (!KW_CALM) document.querySelectorAll(".kw-coach .kw-face").forEach(f => {
-    const side = Math.random() < .5 ? "glance-l" : "glance-r";
-    f.classList.add(side); setTimeout(() => f.classList.remove(side), 1100);
-  });
-  setTimeout(glance, 5000 + Math.random() * 6000);
+  if (!KW_CALM && window.anime && document.querySelector(".kw-coach .kw-head")) {
+    const side = Math.random() < .5 ? -1 : 1;
+    anime.animate(body, { gx: side * 2.6, turn: side * 3.5, duration: 380, ease: "out(3)",
+      onComplete: () => setTimeout(() => anime.animate(body, { gx: 0, turn: 0, duration: 520, ease: "inOut(2)" }), 900 + Math.random() * 700) });
+  }
+  setTimeout(glance, 3500 + Math.random() * 5000);
 }
-setTimeout(glance, 4000);
+function bodyLanguage(now) {
+  const t = (now - body.t0) / 1000, talk = voiceLevel.now;
+  document.querySelectorAll(".kw-coach .kw-char > svg").forEach(svg => {
+    const breath = (Math.sin(t * 2 * Math.PI / 3.8) + 1) / 2;  // a breath every 3.8 s
+    svg.style.transformOrigin = "50% 100%";
+    svg.style.transform = `translateY(${(-2.2 * breath).toFixed(2)}px) scale(${(1 + .006 * breath).toFixed(4)}, ${(1 + .03 * breath).toFixed(4)})`;
+    const head = svg.querySelector(".kw-head");
+    if (head) {
+      const sway = Math.sin(t * .9) * 1.6 + Math.sin(t * .37 + 1) * 1.1;  // never quite the same twice
+      const nod = talk * (4 + Math.sin(t * 11) * 3);  // talking: small nods with the loudness
+      head.style.transformBox = "fill-box"; head.style.transformOrigin = "50% 92%";
+      head.style.transform = `rotate(${(sway + body.turn).toFixed(2)}deg) translateY(${(nod * .35).toFixed(2)}px) rotate(${(nod * .4).toFixed(2)}deg)`;
+    }
+    svg.querySelectorAll(".kw-eyes circle").forEach(c => { c.style.transform = `translateX(${body.gx.toFixed(2)}px)`; });
+    const brows = svg.querySelector(".kw-brows");
+    if (brows) brows.style.transform = `translateY(${(-talk * 2.4).toFixed(2)}px)`;
+  });
+  requestAnimationFrame(bodyLanguage);
+}
+if (!KW_CALM) {
+  loadScript("/ui/vendor/anime/anime.umd.min.js", () => window.anime && anime.animate).catch(() => {});
+  requestAnimationFrame(bodyLanguage);
+  setTimeout(glance, 2500);
+}

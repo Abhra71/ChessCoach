@@ -43,17 +43,10 @@
 .tcard:hover, .pcard:hover { transform: translateY(-2px); }
 
 /* ---------- the coaches come alive: breathing, glancing, a mouth that follows the real voice ---------- */
-.kw-coach .kw-char > svg { transform-origin: 50% 100%; animation: kwbreathe 4.2s ease-in-out infinite; }
-@keyframes kwbreathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.006, 1.016); } }
-.kw-face .kw-eyes circle { transition: transform .35s ease; }
-.kw-face.glance-l .kw-eyes circle { transform: translateX(-1.6px); }
-.kw-face.glance-r .kw-eyes circle { transform: translateX(1.6px); }
 .kw-coach.live-voice .kw-face .kw-talk { animation: none; opacity: 1; transform-origin: 60px 76px;
   transform: scaleY(calc(.18 + var(--talk, 0) * 1.1)) scaleX(calc(.9 + var(--talk, 0) * .2)); transition: transform .05s linear; }
 .kw-coach.live-voice .kw-face .kw-mouth { opacity: 0; }
-.kw-coach.live-voice .kw-char > svg { animation-duration: 3s; }
 @media (prefers-reduced-motion: reduce) {
   .kcb, .kcb.in, .kcb.out, .kcb-logo::after { animation: none !important; transform: translate(-50%, 0); }
-  .kw-coach .kw-char > svg { animation: none; }
   .tcard:hover, .pcard:hover { transform: none; }
 }

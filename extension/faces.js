@@ -127,19 +127,20 @@
       const [path, at, kind] = (ARM[name] && ARM[name][side]) || ARM.rest[side];
       return `<path d="${path}" stroke="${L.top}" stroke-width="15" stroke-linecap="round" fill="none"/>${hand(at, L, kind)}`;
     };
-    const head = `<g transform="translate(30 13)">
+    // the head in a group of its own, so it can sway, turn and nod (step 4); the brows too, to lift as they speak
+    const head = `<g transform="translate(30 13)"><g class="kw-head">
         ${fill(L.back)}
         <ellipse cx="33" cy="62" rx="4" ry="6" fill="${L.shade}"/><ellipse cx="87" cy="62" rx="4" ry="6" fill="${L.shade}"/>
         <ellipse cx="60" cy="60" rx="26" ry="29" fill="${L.skin}"/>
         ${fill(L.front)}
-        <g stroke="${L.hair === "#B9B6B1" ? "#8E8A84" : L.hair}" stroke-width="2.4" stroke-linecap="round" fill="none">
+        <g class="kw-brows" stroke="${L.hair === "#B9B6B1" ? "#8E8A84" : L.hair}" stroke-width="2.4" stroke-linecap="round" fill="none">
           <path d="${BROWS[mood][0]}"/><path d="${BROWS[mood][1]}"/></g>
         ${eyes(mood)}
         <path d="M60 62 Q57 69 60 70 Q62 70 63 69" stroke="${L.shade}" stroke-width="2" fill="none" stroke-linecap="round"/>
         <g class="kw-mouth">${fill(MOUTH[mood])}</g>
         <ellipse class="kw-talk" cx="60" cy="76" rx="5.5" ry="4" fill="#5A2A22"/>
         ${fill(L.extra)}
-      </g>`;
+      </g></g>`;
     return `<svg viewBox="0 0 180 176" xmlns="http://www.w3.org/2000/svg" class="kw-face kw-figure kw-${coach} kw-${mood} kw-do-${situation}" role="img" aria-label="${coach}">
       <path d="M81 92 L81 116 Q90 124 99 116 L99 92 Z" fill="${L.shade}"/>
       <path d="M81 101 Q90 108 99 101 L99 105 Q90 112 81 105 Z" fill="#000" opacity=".12"/>
