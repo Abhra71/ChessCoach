@@ -163,7 +163,11 @@ const Voice = (() => {  // the coach speaks sentence by sentence; the next one i
   const split = t => String(t).replace(/\s+/g, " ").split(/(?<=[.!?])\s+/).filter(Boolean);
   const audio = (text, voice, slow) => fetch("/api/say", { method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ text, ...(voice ? { voice } : {}), ...(slow ? { slow: true } : {}) }) }).then(r => { if (!r.ok) throw new Error("voice"); return r.blob(); }).then(b => URL.createObjectURL(b));
-  const play = url => new Promise(done => { const a = new Audio(url); playing = a; a.onended = a.onerror = done; a.play().catch(done); });
+  const play = (url, voice) => new Promise(done => {
+    const a = new Audio(url); playing = a; a.onended = a.onerror = done;
+    try { if (window.KWRig) KWRig.heard(a, url, voice); } catch (e) {}  // the coach's mouth follows this sentence (rig.js)
+    a.play().catch(done);
+  });
   function stop() { token++; if (playing) { playing.pause(); playing = null; } tell(false); }
   async function speak(text, force, voice, slow = false) {  // slow: the teaching pace (reviews, training, numbers)
     stop();
@@ -176,7 +180,7 @@ const Voice = (() => {  // the coach speaks sentence by sentence; the next one i
       if (mine !== token) return;
       if (i + 1 < parts.length) next = audio(parts[i + 1], voice, slow);
       tell(true);
-      await play(url);
+      await play(url, voice);
       if (mine !== token) return;
       if (i + 1 < parts.length) await wait(slow ? PAUSE + 250 : PAUSE);  // a breath between sentences, like a person (13 Oct: "too fast")
       if (mine !== token) return;

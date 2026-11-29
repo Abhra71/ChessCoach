@@ -11,7 +11,7 @@ const TAB_SECTION = { home: "home", train: "plan", games: "games", practice: "pu
 const tabCoach = tab => TAB_SECTION[tab] ? (["progress", "plan", "lessons"].includes(TAB_SECTION[tab]) ? "viktor" : "maya") : null;
 
 const Coach = (() => {
-  let box = null, said = null, foldTimer = null, quiet = null, held = null;
+  let box = null, said = null, foldTimer = null, quiet = null, held = null, figKey = "";
   const remember = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
   const today = () => new Date().toISOString().slice(0, 10);
 
@@ -25,7 +25,12 @@ const Coach = (() => {
     }
     const s = said, who = COACHES[s.coach] || COACHES.maya;
     box.className = `kw-coach kw-app ${open ? "open" : "folded"}`;
-    const face = `<button class="kw-char" title="${esc(who.name)}">${KnightwiseFaces.figure(s.coach, s.pose || s.mood || "calm")}</button>`;
+    // the coach from the owner's pictures (rig.js); the drawn one if that can't load. A gesture plays once per new message,
+    // not again each time the box redraws (More, fold and open)
+    const sit = s.pose || s.mood || "calm", key = `${s.coach}|${sit}|${(s.lines || []).join(" ").slice(0, 60)}`;
+    const fresh = key !== figKey; figKey = key;
+    const look = window.KWRig && KWRig.has(s.coach) ? KWRig.figure(s.coach, fresh || sit === "thinking" ? sit : "calm") : KnightwiseFaces.figure(s.coach, sit);
+    const face = `<button class="kw-char" title="${esc(who.name)}">${look}</button>`;
     box.innerHTML = open ? `${face}<div class="kw-box" role="status">
         <div class="kw-head"><a class="kw-name" href="#/coaches" title="Meet your coaches"><b>${esc(who.name)}${KnightwiseFaces.flag ? KnightwiseFaces.flag(COACHES[s.coach] ? s.coach : "maya") : ""}</b></a><span>${esc(who.role)}</span>
           ${TALK && !s.talking ? `<button class="kw-speak" title="Talk with ${esc(who.name)}: click, speak, then click Stop">🎙 Talk</button>` : ""}
@@ -36,6 +41,7 @@ const Coach = (() => {
           `<button data-i="${i}">${esc(a.label)}</button>`).join("")}</div>` : ""}
         ${!more && (s.lines.length > 1 || (s.actions || []).length > 1 || brief(s.lines[0] || "") !== (s.lines[0] || "")) ? `<button class="kw-more" title="Show everything">More</button>` : ""}
       </div>` : `${face}<button class="kw-tab">${esc(who.name)}</button>`;
+    if (window.KWRig) KWRig.wake(box);
     box.querySelector(".kw-char").onclick = () => open ? fold() : (render(true), talk());
     const tab = box.querySelector(".kw-tab");
     if (tab) tab.onclick = () => { render(true); talk(); };
