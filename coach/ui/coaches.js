@@ -12,6 +12,7 @@ const tabCoach = tab => TAB_SECTION[tab] ? (["progress", "plan", "lessons"].incl
 
 const Coach = (() => {
   let box = null, said = null, foldTimer = null, quiet = null, held = null, figKey = "";
+  const waved = new Set();  // messages whose gesture already played (this run of the app)
   const remember = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
   const today = () => new Date().toISOString().slice(0, 10);
 
@@ -28,7 +29,7 @@ const Coach = (() => {
     // the coach from the owner's pictures (rig.js); the drawn one if that can't load. A gesture plays once per new message,
     // not again each time the box redraws (More, fold and open)
     const sit = s.pose || s.mood || "calm", key = `${s.coach}|${sit}|${(s.lines || []).join(" ").slice(0, 60)}`;
-    const fresh = key !== figKey; figKey = key;
+    const fresh = key !== figKey && !waved.has(key); figKey = key; waved.add(key);
     const look = window.KWRig && KWRig.has(s.coach) ? KWRig.figure(s.coach, fresh || sit === "thinking" ? sit : "calm") : KnightwiseFaces.figure(s.coach, sit);
     const face = `<button class="kw-char" title="${esc(who.name)}">${look}</button>`;
     box.innerHTML = open ? `${face}<div class="kw-box" role="status">

@@ -174,7 +174,8 @@ def ladder(games, moves, player, window=WINDOW):
         levels.append({"id": lid, "name": name, "band": band, "skills": out, "done": done})
     current = len(levels) - 1 if current is None else current
     out = {"games": len(checked), "levels": levels, "current": current}
-    me = checked[0]["white"] if checked[0]["white"]["username"].lower() == player.lower() else checked[0]["black"]
+    newest = next((g for g in checked if g.get("time_class") == "rapid"), checked[0])  # the rating Home shows (rapid)
+    me = newest["white"] if newest["white"]["username"].lower() == player.lower() else newest["black"]
     rating = me.get("rating")  # from your newest checked game
     if isinstance(rating, (int, float)):
         cap = max(i for i, floor in enumerate(OPENS) if rating >= floor)

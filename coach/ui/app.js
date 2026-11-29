@@ -328,7 +328,7 @@ addEventListener("hashchange", () => {
 const ASK_CHIPS = { home: ["Review my last game", "Why do I lose?", "What should I practise?"],
   review: ["Why was that bad?", "What should I have played?", "Next"] };
 function askBox(el, { placeholder, enabled, listen, onAsk, coach, chips, section, where, extra }) {
-  const face = typeof KnightwiseFaces !== "undefined" ? KnightwiseFaces.svg(coach || "maya", "pleased") : "";
+  const face = typeof KnightwiseFaces !== "undefined" ? (window.KWRig && KWRig.has(coach || "maya") ? KWRig.face(coach || "maya") : KnightwiseFaces.svg(coach || "maya", "pleased")) : "";  // the new face (rig.js), the drawn one as fallback
   el.innerHTML = `<div class="askbar"><span class="ask-face">${face}</span>
       <input class="ask-in" data-q placeholder="${esc(enabled ? placeholder : "Add an AI key in Settings to ask the coach")}" ${enabled ? "" : "disabled"}>
       ${listen && enabled ? `<button class="ask-ic" data-mic title="Talk: click, speak, click again to stop">${svg("mic")}</button>` : ""}
@@ -395,7 +395,7 @@ function askBox(el, { placeholder, enabled, listen, onAsk, coach, chips, section
 // No AI key (24 Oct, owner: "most players won't use a key; they mustn't get bored"): questions to tap, answered from
 // the player's own numbers in several ways, with follow-ups. Typing needs a key (typed words aren't guessed at).
 function askChips(el, { coach, section, where, extra }) {
-  const face = typeof KnightwiseFaces !== "undefined" ? KnightwiseFaces.svg(coach || "maya", "pleased") : "";
+  const face = typeof KnightwiseFaces !== "undefined" ? (window.KWRig && KWRig.has(coach || "maya") ? KWRig.face(coach || "maya") : KnightwiseFaces.svg(coach || "maya", "pleased")) : "";  // the new face (rig.js), the drawn one as fallback
   const ask = async (id, label) => {
     const out = $("[data-a]", el);
     if (id) out.innerHTML = `<div class="ask-you">${esc(label)}</div><span class="muted">…</span>`;
@@ -2462,7 +2462,7 @@ async function settingsView() {
         <div class="stack"><div class="row"><button class="switch ${s.voice ? "on" : ""}" id="voice" aria-label="Voice"></button>
           <span class="small muted">${s.voice_ready ? (s.voice ? "On" : "Off") : "Voice files not installed"}</span></div>
           <div class="voices">${Object.entries(COACHES).map(([id, c]) => `<button class="btn voice-chip" data-hear="${id}">
-            ${KnightwiseFaces.svg(id, "pleased")}<span><b>${esc(c.name)}</b><small>${esc(c.role)}</small></span><i>▶</i></button>`).join("")}</div>
+            ${window.KWRig && KWRig.has(id) ? KWRig.face(id) : KnightwiseFaces.svg(id, "pleased")}<span><b>${esc(c.name)}</b><small>${esc(c.role)}</small></span><i>▶</i></button>`).join("")}</div>
           <a class="ltool meet-link" href="#/coaches" title="Where they're from, and why they coach">${svg("users")}<span>Meet your coaches</span></a>
           <div class="row"><span class="small ${s.talk_ready ? "ok-text" : "muted"}" id="listenstate">${s.talk_ready
             ? "✓ Talk is ready" : "Talking needs a key that can hear: add one below."}</span></div>

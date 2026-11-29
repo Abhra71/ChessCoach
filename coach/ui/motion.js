@@ -235,7 +235,7 @@ function clubCard({ kind, coach, lines, actions = [], onClose }) {
   // buttons: it's something to read, not something to click (owner, 29 Nov)
   el.innerHTML = `<div class="kcb-head"><div class="kcb-mark"><div class="kcb-logo" aria-hidden="true"></div>
         <div class="kcb-kind">${esc(title)}</div></div>
-      <span class="kcb-who">${KnightwiseFaces.svg(who, "pleased")}<b>${esc(COACHES[who].name)}</b>${KnightwiseFaces.flag ? KnightwiseFaces.flag(who) : ""}</span></div>
+      <span class="kcb-who">${window.KWRig && KWRig.has(who) ? KWRig.face(who) : KnightwiseFaces.svg(who, "pleased")}<b>${esc(COACHES[who].name)}</b>${KnightwiseFaces.flag ? KnightwiseFaces.flag(who) : ""}</span></div>
     <div class="kcb-body">${lines.map(l => `<p>${esc(l)}</p>`).join("")}</div>
     <button class="kcb-x" aria-label="Close" title="Close">✕<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/></svg></button>`;
   const words = lines.join(" ").split(/\s+/).length, STAY = Math.min(40, 10 + words * 0.45);  // time to read it, then it goes
