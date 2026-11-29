@@ -533,7 +533,10 @@ def pick(place, section, home=None, today=None, lesson=None, rematch=None, prog=
         mistake_today = any(k in MISTAKE for k in kinds.get(today, []))
         stories = [c for c in options if c["kind"] in STORY]
         story_today = any(k in STORY for k in kinds.get(today, []))
-        if options and options[0]["kind"] in DAILY:
+        welcome = next((c for c in options if c["id"] == "welcome"), None)
+        if welcome:  # a new member hears the club's welcome before anything else (owner, 30 Nov: a new account got a
+            c = welcome  # game's slip first, "this wasn't a proper welcome")
+        elif options and options[0]["kind"] in DAILY:
             c = options[0]
         elif stories and not story_today:
             c = stories[0]
