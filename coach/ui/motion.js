@@ -80,11 +80,13 @@ function clubCard({ kind, coach, lines, actions = [], onClose }) {
   const title = (CLUB_TITLE2[kind] || CLUB_TITLE2.story)(who);
   const el = document.createElement("div");
   el.className = "kcb"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", title);
-  const big = ["rank", "story"].includes(kind);  // the logo lands only on the club's big moments
-  el.innerHTML = `${big ? `<div class="kcb-logo" aria-hidden="true"></div>` : ""}
+  // the same layout on every club banner (owner, 29 Nov): the logo small at the left, right above the text; the moment
+  // on the left and the coach with their flag at the far right of one line; sparkles only on the big moments
+  const big = ["rank", "story"].includes(kind);
+  el.innerHTML = `<div class="kcb-logo" aria-hidden="true"></div>
     <div class="kcb-body">
-      <div class="kcb-kind">${big ? "" : "The Knight Club · "}${esc(title)}</div>
-      <div class="kcb-who">${KnightwiseFaces.svg(who, "pleased")}<b>${esc(COACHES[who].name)}</b>${KnightwiseFaces.flag ? KnightwiseFaces.flag(who) : ""}</div>
+      <div class="kcb-row"><span class="kcb-kind">${esc(title)}</span>
+        <span class="kcb-who">${KnightwiseFaces.svg(who, "pleased")}<b>${esc(COACHES[who].name)}</b>${KnightwiseFaces.flag ? KnightwiseFaces.flag(who) : ""}</span></div>
       ${lines.map(l => `<p>${esc(l)}</p>`).join("")}
       ${actions.length ? `<div class="kcb-acts">${actions.map((a, i) => `<button class="btn ${i ? "" : "kcb-btn"}" data-i="${i}">${esc(a.label)}${a.url ? " ↗" : ""}</button>`).join("")}</div>` : ""}
     </div>
@@ -102,13 +104,13 @@ function clubCard({ kind, coach, lines, actions = [], onClose }) {
   });
   window.addEventListener("hashchange", close, { once: true });
   requestAnimationFrame(() => el.classList.add("in"));
-  (big ? loadLogo() : Promise.reject("no logo")).then(svg => {
+  loadLogo().then(svg => {
     const holder = el.querySelector(".kcb-logo"); holder.innerHTML = svg;
     const s = holder.querySelector("svg");
     return landLetters(s).then(() => {
       el.classList.add("shine");
       const hb = holder.getBoundingClientRect(), eb = el.getBoundingClientRect();
-      sparkle(el, hb.left - eb.left + hb.width / 2, hb.top - eb.top + hb.height * .55);
+      if (big) sparkle(el, hb.left - eb.left + hb.width / 2, hb.top - eb.top + hb.height * .55);
     });
   }).catch(() => {}).finally(() => { el.classList.add("done"); later(STAY * 1000); });
   return el;
