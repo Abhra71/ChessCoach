@@ -1,5 +1,23 @@
 # Knightwise: where we are and what comes next
 
+## 30 Nov 2026: the new coaches everywhere, Home polish, first meetings (branch dev-0.6, START HERE)
+- **Done:** Maya and Viktor from the owner's pictures in the app, on chess.com (extension) and Meet your coaches
+  (tools/make_coach_rig.py, extension/rig.js + mouth.js). The new faces in the ask bars, Settings, the club cards.
+- **Home:** ratings first (most played kind, then the next), then habits: four boxes; labels "+N this month",
+  "fewer/more lately" (only with more than 20 games; on trial, owner may drop them); "got forked"; the last game card
+  says "Your last game vs …" with key moments; the knight icon (app icon) in the sidebar, click = Home; streak kept.
+  The KNIGHT CLUB logo is NOT on Home (Knightwise vs Knight Club confusion): only Meet your coaches and the club cards.
+- **Coaches:** AI personas match the storyline (colleagues at the Knight Club; Maya no "world champion"); first
+  meetings: Maya's club welcome first on Home, Viktor's welcome on his first page, Maya's welcome on chess.com;
+  story lines show no weakness; the habit numbers they quote match Home.
+- **Review:** key moments mix good and bad (strong moves, three biggest missed chances); short arrows' labels beside.
+- **Owner's test copy:** `%TEMP%\knightwise-test` (now account magvikesh after a tested "Start over"); started with
+  `python -m coach.app` and KNIGHTWISE_HOME/KNIGHTWISE_VAULT=Knightwise-test (try.bat failed silently once).
+- **Next (owner, 30 Nov):** hand tests; the intro film (storyboard first: Knightwise first, then the doors open on the
+  Knight Club with the 3D logo and both coaches; the owner may find a cinematic track); the club cards' animations;
+  the Book; other step-4 animations. Offered, not done: an in-app "Start over" dialog instead of the browser's box.
+- The owner still has to load the extension from ChessCoach-0.6\extension in Chrome to see the new coaches there.
+
 ## 27 Nov 2026: fair-play audit and bug hunt (branch `claude/stabilise-after-1-2-e3103b`, NOT in 1.2)
 
 For the release after 1.2, after the owner's hand test. Nothing merged into dev-0.6/main.
