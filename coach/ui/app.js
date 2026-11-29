@@ -1972,8 +1972,7 @@ async function home() {
       <span class="muted">${STATUS.update.tried ? "It isn't downloaded yet: the Store gets it right away." : "Restart to get it: about two minutes, everything stays."}</span></span>
       <button class="btn${STATUS.update.tried ? "" : " primary"}" data-update="restart">Restart now</button>
       <button class="btn${STATUS.update.tried ? " primary" : ""}" data-update="store">Open the Store</button></div>` : ""}
-    <div class="home-head"><h1>${hello}, ${esc(h.player)}</h1>
-      <a class="home-club" href="#/coaches" title="The Knight Club: meet your coaches"><img src="/ui/club-logo.svg" alt="The Knight Club"></a></div>
+    <div class="home-head"><h1>${hello}, ${esc(h.player)}</h1></div>
     ${h.games ? "" : `<div class="box first-game">${svg("games")}<div><b>No games yet.</b>
       <span class="muted">Play your first on chess.com: Knightwise checks it within a few minutes.</span></div>
       <a class="btn primary" href="https://www.chess.com/play/online" target="_blank" rel="noopener">Play on chess.com ↗</a>
