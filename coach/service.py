@@ -1219,7 +1219,10 @@ def _first_meeting(said, q):
     point = {"kind": "story", "id": mid, "line": line, "voice": "viktor" if key == "viktor" else "maya"}
     if in_app:
         return {**said, "point": point, "quiet": False, "lines": [line], "actions": [{"label": "Meet us", "app": "coaches", "best": True}]}
-    return {**said, "point": point, "quiet": False, "lines": [line] + (said.get("lines") or [])[1:]}
+    # the welcome alone on chess.com, with the way to the app: the day's tips wait for the next visit (30 Nov: four
+    # paragraphs and four buttons under the welcome)
+    acts = [a for a in said.get("actions") or [] if a.get("label") == "Open Knightwise"][:1]
+    return {**said, "point": point, "quiet": False, "lines": [line], "actions": acts}
 
 
 def with_word(said, q):
