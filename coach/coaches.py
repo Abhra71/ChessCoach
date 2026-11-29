@@ -220,7 +220,7 @@ SAY["idle"] = {
         "One move at a time. My first coach said it so often it became my rule for everything.",
         "I chose coaching because watching someone get it beats winning myself. Show me what you're working on.",
         "Chennai is Anand's city, and Carlsen won his first world title there in 2013. The whole city was watching.",
-        "Blitz is my favourite thing and my weakness. Too many quick games, though, and the same mistakes come back.",
+        "Blitz is my favourite thing. But too many quick games in a row, and the same mistakes come back: one slower game helps.",  # no weakness of hers (owner, 30 Nov)
         "As a junior I did five minutes of puzzles every morning before school. That's where Today's 5 minutes comes from.",
         # colleagues and friends in the club (owner, 30 Nov: give that feel, without saying it every time)
         "Viktor says I play too fast. He's right, but don't tell him I said so.",
