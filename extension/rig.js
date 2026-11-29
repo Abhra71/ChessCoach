@@ -147,7 +147,10 @@ const KWRig = (() => {
     box.innerHTML = html;
     const neu = box.querySelector(".kw-char");
     if (!neu) return;
-    if (old && old.dataset.k === key) { old.title = neu.title; old.className = neu.className; neu.replaceWith(old); }
+    if (old && old.dataset.k === key) {
+      old.title = neu.title; old.className = neu.className; neu.replaceWith(old);
+      const b = box.querySelector(".kw-box"); if (b) b.classList.add("kw-same");  // no fade-in again: it's the same message
+    }
     else neu.dataset.k = key;
   }
   return { figure, face, wake, heard, redraw, has: coach => COACHES.includes(coach) };
