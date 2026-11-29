@@ -442,10 +442,10 @@ def recommend(section, home, actions=None, now=None, in_app=False):
         pick = {"label": "Today's 5 minutes in Knightwise", "app": "daily",
                 "why": "It's built from your own games, so it trains exactly the moves you get wrong."}
     elif section == "home" and fresh:  # a game from today: review it while it's fresh
-        pick = next((a for a in actions if a.get("url") == last["url"]), None)
-        if pick and in_app and last.get("id"):  # in Knightwise: its own review, with Try it again
-            actions = [a for a in actions if a is not pick]
-            pick = {"label": pick["label"], "app": f"games/{last['id']}",
+        pick = next((a for a in actions if a.get("app") == f"games/{last.get('id')}" or a.get("url") == last["url"]), None)
+        if pick and last.get("id"):  # Knightwise's own review, with Try it again, also from chess.com (owner, 30 Nov:
+            actions = [a for a in actions if a is not pick]  # chess.com's home already offers its own review)
+            pick = {"label": f"Review vs {last['opponent']} in Knightwise", "app": f"games/{last['id']}",
                     "why": "Go through it now, while you still remember the game."}
         elif pick:
             pick = {**pick, "why": "Look at it on chess.com's own board now, while you still remember the game."}
@@ -484,7 +484,9 @@ def suggestions(home):
     # find: the coach can point at chess.com's own link (red ring) and check the player clicked it
     actions = [guide("puzzles", "Warm up with puzzles")]
     last = home.get("last_game")
-    if last and last.get("moments") and "/game/live/" in last["url"]:  # daily/bot addresses can point elsewhere
+    if last and last.get("moments") and last.get("id"):  # in Knightwise: chess.com's home has its own review already
+        actions.append({"label": f"Review vs {last['opponent']} in Knightwise", "app": f"games/{last['id']}"})
+    elif last and last.get("moments") and "/game/live/" in last["url"]:  # daily/bot addresses can point elsewhere
         actions.append({"label": f"Review your game vs {last['opponent']}", "url": last["url"]})
     elif last and last.get("moments") and home.get("player"):
         actions.append({**guide("archive", "Review your recent games"), "url": f"https://www.chess.com/games/archive/{home['player']}"})
