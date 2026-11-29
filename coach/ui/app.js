@@ -496,7 +496,7 @@ function shell(active, body) {
   $("#root").innerHTML = `
     <div class="shell">
       <aside class="side">
-        <div class="brand"><div class="brand-mark"><img src="/ext/icon128.png" alt=""></div><span>Knightwise</span></div>
+        <a class="brand" href="#/home" title="Home"><div class="brand-mark"><img src="/ext/icon128.png" alt=""></div><span>Knightwise</span></a>
         <nav class="nav">${item("home", "Home", "home")}${item("games", "Games", "games")}${item("practice", "Practice", "practice")}${item("train", "Train", "barbell")}${item("plan", "Your plan", "plan")}${item("course", "Your course", "book")}${item("level", "Your level", "up")}${item("progress", "Progress", "progress")}</nav>
         <div class="side-foot" id="status" hidden></div>
         <a class="side-me" href="#/settings" title="Your chess.com account and settings"><span class="me-pic" id="mepic" data-avatar="${esc(picKey(STATUS))}">${mePic(STATUS)}</span>
@@ -1961,7 +1961,7 @@ async function home() {
   const tiles = h.patterns.slice(0, Math.max(0, 4 - rates.length));  // four tiles in all (owner, 30 Nov)
   const rateTile = x => { const q = x.results || {}, n = (q.win || 0) + (q.loss || 0) + (q.draw || 0) || 1, p = k => (100 * (q[k] || 0) / n).toFixed(1);
     return `<div class="box tile" title="${cap(x.kind || "")} rating · ${q.win || 0} won, ${q.draw || 0} drawn, ${q.loss || 0} lost">
-        <div class="row spread"><b class="num">${roll(x.rating)}</b>${x.change ? `<span class="${x.change > 0 ? "up-good" : "up-bad"} small">${x.change > 0 ? "+" : ""}${x.change}</span>` : ""}</div>
+        <div class="row spread"><b class="num">${roll(x.rating)}</b>${x.change ? `<span class="${x.change > 0 ? "up-good" : "up-bad"} small">${x.change > 0 ? "+" : ""}${x.change} this month</span>` : ""}</div>
         <div class="wld"><i class="w" style="width:${p("win")}%"></i><i class="d" style="width:${p("draw")}%"></i><i class="l" style="width:${p("loss")}%"></i></div>
         <span class="muted small">${esc(x.kind || "rating")}</span></div>`; };
   // good or bad decides the colour; rising (more wins) or falling (fewer pieces lost) decides the arrow
@@ -2015,7 +2015,7 @@ async function home() {
       ${rates.map(rateTile).join("")}
       ${tiles.map(p => { const [icon] = HABIT[p.pattern] || ["hang"], fewer = p.recent <= p.per_game;
         return `<a class="box tile" href="#/practice/${encodeURIComponent(p.pattern)}" title="${esc((HABIT[p.pattern] || [])[1] || p.pattern)}: practise it">
-          ${svg(icon)}<b class="num">${roll(p.times)}</b><span class="muted small">${esc(short[p.pattern] || p.pattern)} ${trend(fewer, "")}</span></a>`; }).join("")}
+          ${svg(icon)}<b class="num">${roll(p.times)}</b><span class="muted small">${esc(short[p.pattern] || p.pattern)} ${trend(fewer, fewer ? " fewer lately" : " more lately")}</span></a>`; }).join("")}
     </div>
     ${v ? `<div class="home-vs rise" title="${esc(v.now.label)} against ${esc(v.then.label.toLowerCase())}">
       <span class="muted small">You vs you</span>
