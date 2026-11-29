@@ -175,6 +175,10 @@
 .kw-coach .kw-box { position: relative; z-index: 1; }
 /* a long message scrolls inside the box, so the coach above it is never pushed off the top of the page (owner, 30 Nov:
    Maya's head was cut off on chess.com) */
-.kw-coach .kw-box.kw-same { animation: none; }  /* redrawn for a click, not a new message: no fade-in (owner, 30 Nov: flicker) */
+.kw-coach .kw-box.kw-same { animation: none; }
+.kw-spark { position: absolute; pointer-events: none; z-index: 3; font-style: normal; line-height: 1; opacity: 0;
+  text-shadow: 0 0 6px currentColor; animation: kw-spark 1.2s ease-out forwards; }
+@keyframes kw-spark { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.3); } 20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(120deg); } }  /* redrawn for a click, not a new message: no fade-in (owner, 30 Nov: flicker) */
 .kw-coach .kw-box { max-height: calc(100vh - 190px); overflow-y: auto; overscroll-behavior: contain; }
 .kw-rig-face { width: 100%; height: 100%; object-fit: contain; display: block; }

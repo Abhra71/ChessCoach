@@ -377,7 +377,7 @@ def _speak(section, home=None, hour=12, moments=None, rng=random, extra=None, in
         if section == "home" and extra and extra.get("novelty"):  # something new, when it's genuinely needed
             n = extra["novelty"]
             lines.append(f"Something new for you: {n['title'].lower() if n['kind'] != 'opening' else n['title']}. {n.get('why') or ''}".strip())
-            warm = [WARMUP] if not in_app and home.get("daily") else suggestions(home)[:1]  # the warm-up stays on chess.com (19 Oct)
+            warm = [WARMUP] if not in_app and home.get("daily") and _warm_ready() else suggestions(home)[:1]  # the warm-up stays on chess.com (19 Oct)
             out["actions"] = [{"label": "Learn it in Knightwise", "app": "plan", "best": True,
                                "why": "It's new for you, and it fits your habit."}] + warm + [OPEN_APP]
             return {**out, "mood": "pleased", "lines": lines}
@@ -416,6 +416,16 @@ def week_line(home, coach, rng=random):
 
 OPEN_APP = {"label": "Open Knightwise", "app": "home"}
 # chess.com's home, before you play: three positions from your own games in the coach's box (extension/buddy.js)
+def _warm_ready():
+    """The chess.com warm-up is offered while it has positions to give and you haven't practised three today (owner,
+    30 Nov: the button stayed after the warm-up was done)."""
+    try:
+        from coach import drills, memory
+        return len(memory.today()) < drills.WARMUP and bool(drills.warmup()["items"])
+    except Exception:
+        return False
+
+
 WARMUP = {"label": "Warm up here: 3 positions", "warmup": True,
           "why": "Three positions from your own games, right here, in about two minutes. Then play."}
 
@@ -434,7 +444,8 @@ def recommend(section, home, actions=None, now=None, in_app=False):
     pick = None
     fresh = (last.get("moments") and "/game/" in last.get("url", "")
              and (now or time.time()) - last.get("end_time", 0) < 86400)  # a game from today
-    if section == "home" and not in_app and daily and not fresh:  # on chess.com, before you play: warm up right there
+    warm_ok = section == "home" and not in_app and bool(daily) and _warm_ready()
+    if warm_ok and not fresh:  # on chess.com, before you play: warm up right there
         pick = dict(WARMUP)
         if not daily.get("done_today"):
             actions.insert(0, {"label": "Today's 5 minutes in Knightwise", "app": "daily"})
@@ -467,7 +478,7 @@ def recommend(section, home, actions=None, now=None, in_app=False):
     if pick is None and actions:
         pick = {**actions[0], "why": "A few puzzles on chess.com: a quick warm-up before you play." if in_app
                 else "A few puzzles here first: a quick warm-up before you play."}
-    if section == "home" and not in_app and daily and not (pick and pick.get("warmup")):  # the warm-up is always there
+    if warm_ok and not (pick and pick.get("warmup")):  # the warm-up is there until it's done
         actions = [WARMUP] + [a for a in actions if a.get("url") != PUZZLES]
     actions = [a for a in actions if not pick or (a.get("label"), a.get("app")) != (pick.get("label"), pick.get("app"))]
     if pick:

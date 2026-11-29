@@ -417,13 +417,27 @@
     warm.done = true; warm.msg = `The move was ${m.san}. It comes back in your practice tomorrow.`;
     showWarm(false); warmSay(warm.msg, "explain");
   }
+  // a small burst of sparkles round the coach when the warm-up is done (owner, 30 Nov)
+  function sparkle() {
+    if (!box || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const host = box;  // the whole coach (the box itself scrolls, so it would cut them off)
+    for (let i = 0; i < 14; i++) {
+      const s = document.createElement("i");
+      s.className = "kw-spark"; s.textContent = i % 3 ? "✦" : "✧";
+      const a = (i / 14) * Math.PI * 2, d = 60 + Math.random() * 50;
+      s.style.cssText = `left:50%;top:22%;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d * 0.7}px;animation-delay:${Math.random() * .25}s;` +
+        `font-size:${10 + Math.random() * 8}px;color:${["#f6dc8c", "#ffffff", "#81b64c"][i % 3]}`;
+      host.appendChild(s);
+      setTimeout(() => s.remove(), 1600);
+    }
+  }
   function warmNext() {
     if (warm.i + 1 >= warm.items.length) {
       const n = warm.right, of = warm.items.length;
       warm = null;
       said = { ...said, pose: "celebrate", actions: [],
                lines: [`Warm-up done: ${n} of ${of} at the first try. Now play, and before every move, ask what they can take.`] };
-      render(true); speak();
+      render(true); speak(); sparkle();
       return;
     }
     warm.i++; warm.tries = 0; warm.done = false; warm.msg = null;
