@@ -83,13 +83,12 @@ function clubCard({ kind, coach, lines, actions = [], onClose }) {
   // the same layout on every club banner (owner, 29 Nov): the logo small at the left, right above the text; the moment
   // on the left and the coach with their flag at the far right of one line; sparkles only on the big moments
   const big = ["rank", "story"].includes(kind);
-  el.innerHTML = `<div class="kcb-logo" aria-hidden="true"></div>
-    <div class="kcb-body">
-      <div class="kcb-row"><span class="kcb-kind">${esc(title)}</span>
-        <span class="kcb-who">${KnightwiseFaces.svg(who, "pleased")}<b>${esc(COACHES[who].name)}</b>${KnightwiseFaces.flag ? KnightwiseFaces.flag(who) : ""}</span></div>
-      ${lines.map(l => `<p>${esc(l)}</p>`).join("")}
-      ${actions.length ? `<div class="kcb-acts">${actions.map((a, i) => `<button class="btn ${i ? "" : "kcb-btn"}" data-i="${i}">${esc(a.label)}${a.url ? " ↗" : ""}</button>`).join("")}</div>` : ""}
-    </div>
+  // the label sits right under the logo, centred to the logo's width; the coach at the far right of that line; no
+  // buttons: it's something to read, not something to click (owner, 29 Nov)
+  el.innerHTML = `<div class="kcb-head"><div class="kcb-mark"><div class="kcb-logo" aria-hidden="true"></div>
+        <div class="kcb-kind">${esc(title)}</div></div>
+      <span class="kcb-who">${KnightwiseFaces.svg(who, "pleased")}<b>${esc(COACHES[who].name)}</b>${KnightwiseFaces.flag ? KnightwiseFaces.flag(who) : ""}</span></div>
+    <div class="kcb-body">${lines.map(l => `<p>${esc(l)}</p>`).join("")}</div>
     <button class="kcb-x" aria-label="Close" title="Close">✕<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/></svg></button>`;
   const words = lines.join(" ").split(/\s+/).length, STAY = Math.min(40, 10 + words * 0.45);  // time to read it, then it goes
   el.style.setProperty("--stay", STAY + "s");
@@ -98,10 +97,6 @@ function clubCard({ kind, coach, lines, actions = [], onClose }) {
   const close = () => { if (gone) return; gone = true; clearTimeout(timer); el.classList.add("out"); setTimeout(() => el.remove(), 380); if (onClose) onClose(); };
   const later = ms => { clearTimeout(timer); timer = setTimeout(() => (el.matches(":hover") || document.querySelector(".term-pop")) ? later(3000) : close(), ms); };
   el.querySelector(".kcb-x").onclick = close;
-  el.querySelectorAll(".kcb-acts [data-i]").forEach(b => b.onclick = () => {
-    const a = actions[Number(b.dataset.i)]; close();
-    if (a.app) go(a.app); else if (a.url) window.open(a.url, "_blank", "noopener");
-  });
   window.addEventListener("hashchange", close, { once: true });
   requestAnimationFrame(() => el.classList.add("in"));
   loadLogo().then(svg => {
