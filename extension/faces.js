@@ -128,7 +128,7 @@
       return `<path d="${path}" stroke="${L.top}" stroke-width="15" stroke-linecap="round" fill="none"/>${hand(at, L, kind)}`;
     };
     // the head in a group of its own, so it can sway, turn and nod (step 4); the brows too, to lift as they speak
-    const head = `<g transform="translate(30 13)"><g class="kw-head">
+    const head = `<g transform="translate(30 13)"><g class="kw-pose">
         ${fill(L.back)}
         <ellipse cx="33" cy="62" rx="4" ry="6" fill="${L.shade}"/><ellipse cx="87" cy="62" rx="4" ry="6" fill="${L.shade}"/>
         <ellipse cx="60" cy="60" rx="26" ry="29" fill="${L.skin}"/>

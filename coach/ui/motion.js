@@ -339,7 +339,7 @@ HTMLMediaElement.prototype.play = function () {
 // head follows a little; tweened with anime.js), and while they talk, a nod and lifted brows that follow the voice.
 const body = { gx: 0, turn: 0, t0: performance.now() };
 function glance() {
-  if (!KW_CALM && window.anime && document.querySelector(".kw-coach .kw-head")) {
+  if (!KW_CALM && window.anime && document.querySelector(".kw-coach .kw-pose")) {
     const side = Math.random() < .5 ? -1 : 1;
     anime.animate(body, { gx: side * 2.6, turn: side * 3.5, duration: 380, ease: "out(3)",
       onComplete: () => setTimeout(() => anime.animate(body, { gx: 0, turn: 0, duration: 520, ease: "inOut(2)" }), 900 + Math.random() * 700) });
@@ -352,7 +352,7 @@ function bodyLanguage(now) {
     const breath = (Math.sin(t * 2 * Math.PI / 3.8) + 1) / 2;  // a breath every 3.8 s
     svg.style.transformOrigin = "50% 100%";
     svg.style.transform = `translateY(${(-2.2 * breath).toFixed(2)}px) scale(${(1 + .006 * breath).toFixed(4)}, ${(1 + .03 * breath).toFixed(4)})`;
-    const head = svg.querySelector(".kw-head");
+    const head = svg.querySelector(".kw-pose");
     if (head) {
       const sway = Math.sin(t * .9) * 1.6 + Math.sin(t * .37 + 1) * 1.1;  // never quite the same twice
       const nod = talk * (4 + Math.sin(t * 11) * 3);  // talking: small nods with the loudness
