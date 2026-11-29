@@ -1296,16 +1296,21 @@ def _with_point(said, q):
         acts = [{"label": "Meet us", "app": "coaches", "best": True}] if p.get("id") == "welcome" else []
     if p.get("action"):  # it lives in the other place: one button to it, first
         acts = [p["action"]] + [a for a in acts if a.get("app") != p["action"].get("app") or not a.get("app")]
-    elif in_app and p.get("route"):  # in the app: the suggestion's own button, alone, so it's clear what it opens
+    elif p.get("route"):  # the suggestion's own button: alone in the app; first on chess.com, where it opens the app
         label = {"rematch": "Play it again", "game": "Open the game", "daily": "Start", "badge": "See your badges",
                  "clock": "Slow-down drill", "tour": "Show me", "lesson": "Open the lesson", "endgame": "Play it",
                  "opening": "Opening tree", "calc": "In your head",
                  "practice": "Practise them", "report": "Read it", "film": "Watch the film",
                  "wrapped": "Play it", "blindfold": "Blindfold", "guess": "Guess the move",
                  "words": "Chess words", "meet": "Meet us"}.get(p.get("kind"), "Open it")
-        acts = [{"label": label, "app": p["route"].split("@")[0], "best": True}]
+        own = {"label": label if in_app else f"{label} in Knightwise", "app": p["route"].split("@")[0], "best": True}
+        acts = [own] if in_app else [own] + [{k: v for k, v in a.items() if k != "best"} for a in acts]
     shown = set()  # each button once (chess.com showed "Open Knightwise" twice)
     acts = [a for a in acts if not (a.get("label") in shown or shown.add(a.get("label")))]
+    is_open = lambda a: a.get("label") == coaches.OPEN_APP["label"]  # noqa: E731
+    if any(a.get("app") and not is_open(a) for a in acts):  # another button already opens Knightwise
+        acts = [a for a in acts if not is_open(a)]
+    acts = acts[:3]  # three buttons at most (owner, 30 Nov: four felt crowded)
     return {**said, "point": p, "quiet": False, "lines": keep + [p["line"]], "actions": acts}
 
 

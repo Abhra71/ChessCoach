@@ -106,8 +106,8 @@
     const fb = box.querySelector(".kw-feedback");  // always in the same quiet place (19 Oct)
     if (fb) fb.onclick = () => send({ type: "open-app", route: "feedback" });
     const wake = box.querySelector(".kw-tab");
-    if (wake) wake.onclick = () => { render(true); speak(); };
-    box.querySelector(".kw-char").onclick = () => { if (open) fold(); else { render(true); speak(); } };
+    if (wake) wake.onclick = reopen;
+    box.querySelector(".kw-char").onclick = () => { if (open) fold(); else reopen(); };
     box.querySelectorAll("[data-app]").forEach(b => b.onclick = () => {  // opens the Knightwise app at that page
       send({ type: "open-app", route: b.dataset.app });
       said = { ...said, pose: "pleased", lines: ["Opening Knightwise for you. See you there."], actions: [] };
@@ -455,6 +455,16 @@
   }
 
   function fold() { clearTimeout(foldTimer); send({ type: "hush" }); render(false); }
+  // opened again after a while: ask the app what's new first (owner, 30 Nov: it showed the same old words and buttons
+  // after a fold and open, even when the app had changed)
+  async function reopen() {
+    if (said && current && Date.now() - (said.at || 0) > 60000 && !warm && !guiding) {
+      const r = await send({ type: "coach", section: current, hour: new Date().getHours(), again: true });
+      if (r && r.ok && r.data.lines && (r.data.lines.length || r.data.quiet))
+        said = { ...r.data, at: Date.now(), lines: r.data.quiet ? [r.data.idle || "I'm here if you need anything."] : r.data.lines };
+    }
+    render(true); speak();
+  }
 
   async function speak() {
     if (!said || !said.voice_on || !ok()) return;
@@ -575,7 +585,7 @@
     if (r && r.ok && r.data.quiet && loadGuide()) { said = { ...r.data, lines: ["This way: follow the red ring."] }; render(true); guideArrive(); return; }  // on the way with the ring first
     if (r && r.ok && r.data.quiet) { said = { ...r.data, lines: ["I'm here if you need anything."] }; render(false); return; }
     if (r && r.ok && !r.data.lines.length) { remove(); return; }  // nothing to say here (your own profile): no coach
-    said = r && r.ok ? r.data : {
+    said = r && r.ok ? { ...r.data, at: Date.now() } : {
       coach: "maya", name: "Maya", mood: "calm", voice_on: false, actions: [],
       lines: ["I'm asleep: the Knightwise app isn't running on this PC.",
               "Everything I do here, your reviews, my advice and my voice, comes from the app. Open Knightwise from the Start menu and I'll be right back."],
