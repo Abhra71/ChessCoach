@@ -168,12 +168,19 @@ def main():
     updater.window(not hidden)
 
     def quiet(away):  # the page goes silent while the window is closed or minimised (28 Nov: voice and badge sounds
-        try:          # kept playing after closing); its music comes back with the window
-            if not away:
-                state["shown"] = True
-            window.evaluate_js(f"window.kwAway && window.kwAway({'true' if away else 'false'})")
-        except Exception as e:  # never stop the app over the sound
-            service.log.warning("quiet(%s) failed: %s", away, e)
+        # kept playing after closing); its music comes back with the window.
+        # Always from a thread of its own (29 Nov freeze): the window's events (closing above all) run on the window's
+        # own thread, and evaluate_js waits for that same thread to run the script, so calling it there waited forever
+        # and the window stopped responding after every close.
+        if not away:
+            state["shown"] = True
+
+        def tell():
+            try:
+                window.evaluate_js(f"window.kwAway && window.kwAway({'true' if away else 'false'})")
+            except Exception as e:  # never stop the app over the sound
+                service.log.warning("quiet(%s) failed: %s", away, e)
+        threading.Thread(target=tell, daemon=True).start()
 
     def show(where):
         window.evaluate_js(f"location.hash = '#/{where.strip('/')}'")
