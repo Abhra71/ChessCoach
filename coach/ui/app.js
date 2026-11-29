@@ -1966,7 +1966,7 @@ async function home() {
         <span class="muted small">${esc(x.kind || "rating")}</span></div>`; };
   // good or bad decides the colour; rising (more wins) or falling (fewer pieces lost) decides the arrow
   const trend = (good, text, rises = false) => `<span class="${good ? "up-good" : "up-bad"}">${svg(good === rises ? "up" : "down")}${text}</span>`;
-  const short = { "left a piece hanging": "hanging", "walked into a fork or trick": "forks", "missed a free capture": "missed takes",
+  const short = { "left a piece hanging": "hanging", "walked into a fork or trick": "got forked", "missed a free capture": "missed takes",
     "walked into checkmate": "walked into mate", "missed a checkmate": "missed mates", "stalemated a won game": "stalemates" };
   // one green button: the first of the three not done today (5 minutes, then the latest game's review, then the
   // focus); all done, all grey; after midnight it starts again from the 5 minutes (23 Oct test)
