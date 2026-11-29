@@ -603,6 +603,9 @@ th { text-transform: none; letter-spacing: 0; }
 /* Home, the calm way (22 Oct) */
 .home-head { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; }
 .home-head h1 { font-size: 22px; font-weight: 650; }
+.home-club { margin-left: 40px; display: block; transition: transform .2s ease, filter .2s ease; }  /* the Knight Club, big on Home (owner, 30 Nov) */
+.home-club img { height: 72px; width: auto; max-width: 38vw; display: block; }
+.home-club:hover { transform: scale(1.03); filter: brightness(1.12); }
 .home-head .icon-btn { padding: 6px; color: var(--muted); } .home-head .icon-btn svg { width: 19px; height: 19px; }
 .home-streak { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 18px; }
 .home-streak svg { width: 20px; height: 20px; color: #e9a23b; }

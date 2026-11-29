@@ -1973,6 +1973,7 @@ async function home() {
       <button class="btn${STATUS.update.tried ? "" : " primary"}" data-update="restart">Restart now</button>
       <button class="btn${STATUS.update.tried ? " primary" : ""}" data-update="store">Open the Store</button></div>` : ""}
     <div class="home-head"><h1>${hello}, ${esc(h.player)}</h1>
+      <a class="home-club" href="#/coaches" title="The Knight Club: meet your coaches"><img src="/ui/club-logo.svg" alt="The Knight Club"></a>
       <span class="home-streak" title="Days in a row of your five minutes">${svg("flame")}<b class="num">${d.streak || 0}</b></span></div>
     ${h.games ? "" : `<div class="box first-game">${svg("games")}<div><b>No games yet.</b>
       <span class="muted">Play your first on chess.com: Knightwise checks it within a few minutes.</span></div>
