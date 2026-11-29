@@ -137,7 +137,7 @@ function clubCard({ kind, coach, lines, actions = [], onClose }) {
   card.className = "club-card"; card.setAttribute("role", "dialog"); card.setAttribute("aria-label", (CLUB_TITLE[kind] || CLUB_TITLE.story)(who));
   card.innerHTML = `<div class="club-shine"></div>
     <div class="club-top">${crest(44)}<div><div class="club-kind">${esc((CLUB_TITLE[kind] || CLUB_TITLE.story)(who))}</div>
-      <div class="club-who">${KnightwiseFaces.svg(who, "pleased")}<b>${esc(COACHES[who].name)}</b>${KnightwiseFaces.flag ? KnightwiseFaces.flag(who) : ""}</div></div>
+      <div class="club-who">${window.KWRig ? KWRig.face(who) : KnightwiseFaces.svg(who, "pleased")}<b>${esc(COACHES[who].name)}</b>${KnightwiseFaces.flag ? KnightwiseFaces.flag(who) : ""}</div></div>
       <button class="club-x" title="Close" aria-label="Close">×</button></div>
     ${lines.map(l => `<p>${esc(l)}</p>`).join("")}
     ${actions.length ? `<div class="club-acts">${actions.map((a, i) => `<button class="btn ${i ? "" : "club-btn"}" data-i="${i}">${esc(a.label)}${a.url ? " ↗" : ""}</button>`).join("")}</div>` : ""}`;
@@ -205,9 +205,9 @@ const MEET = [
 ];
 function coachesView() {
   shell("home", "");
-  $("#page").innerHTML = `<div class="page-head club-head">${crest(56)}<div><div class="club-kind">The Knight Club</div><h1>Meet your coaches</h1></div></div>
+  $("#page").innerHTML = `<div class="page-head club-head"><img class="club-logo" src="/ui/club-logo.svg" alt="The Knight Club"><div><h1>Meet your coaches</h1></div></div>
     <div class="meet">${MEET.map(c => `<div class="box meet-card">
-      <div class="meet-face">${KnightwiseFaces.figure(c.id, "greet")}</div>
+      <div class="meet-face">${window.KWRig ? KWRig.figure(c.id, "greet") : KnightwiseFaces.figure(c.id, "greet")}</div>
       <div><h2>${esc(COACHES[c.id].name)}${KnightwiseFaces.flag ? KnightwiseFaces.flag(c.id) : ""}</h2>
         <div class="muted small">${esc(c.from)} · ${esc(COACHES[c.id].role)}</div>
         ${c.lines.map(l => `<p>${esc(l)}</p>`).join("")}

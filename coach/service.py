@@ -1011,7 +1011,7 @@ class Handler(BaseHTTPRequestHandler):
         if target is None:
             return self.send(404, "not found", "text/plain")
         types = {".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".jpg": "image/jpeg",
-                 ".svg": "image/svg+xml", ".glb": "model/gltf-binary", ".gltf": "model/gltf+json",
+                 ".svg": "image/svg+xml", ".webp": "image/webp", ".glb": "model/gltf-binary", ".gltf": "model/gltf+json",
                  ".bin": "application/octet-stream", ".wav": "audio/wav", ".flac": "audio/flac", ".ogg": "audio/ogg", ".mp3": "audio/mpeg",
                  ".json": "application/json", ".html": "text/html; charset=utf-8"}
         ctype = types.get(target.suffix, "application/octet-stream")

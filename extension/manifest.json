@@ -21,6 +21,7 @@
         "contract.js",
         "pieces.js",
         "faces.js",
+        "rig.js",
         "coach.js",
         "buddy.js"
       ],
@@ -38,6 +39,12 @@
       "128": "icon128.png"
     }
   },
+  "web_accessible_resources": [
+    {
+      "resources": ["coaches/*"],
+      "matches": ["https://www.chess.com/*"]
+    }
+  ],
   "permissions": [
     "offscreen",
     "storage",

@@ -72,7 +72,9 @@
     // buttons need the words that explain them: with any, everything shows; without, two sentences and More (22 Oct)
     const full = !!(s.more || s.ai || s.talking || warm || (s.actions || []).length), best = (s.actions || []).find(a => a.best) || (s.actions || [])[0];
     const shown = full ? (s.actions || []) : best ? [best] : [];
-    const face = `<button class="kw-char" title="${esc(s.name)}, your Knightwise coach">${KnightwiseFaces.figure(s.coach, s.pose || s.mood)}</button>`;
+    const look = window.KWRig && KWRig.has(s.coach) ? KWRig.figure(s.coach, s.pose || s.mood, (s.lines || []).join(" "))
+      : KnightwiseFaces.figure(s.coach, s.pose || s.mood);  // the coaches from the owner's pictures (rig.js), else drawn
+    const face = `<button class="kw-char" title="${esc(s.name)}, your Knightwise coach">${look}</button>`;
     box.innerHTML = open ? `${face}
       <div class="kw-box" role="status">
         <div class="kw-head"><b>${esc(s.name)}${KnightwiseFaces.flag ? KnightwiseFaces.flag(s.coach) : ""}</b><span>${esc(s.role || "Knightwise coach")}</span>
@@ -358,7 +360,9 @@
       const cls = `kw-sq${dark}${sq === warm.picked ? " pick" : ""}${last.includes(sq) ? " last" : ""}${targets.includes(sq) ? (p ? " take" : " dot") : ""}`;
       cells += `<button class="${cls}" data-sq="${sq}">${p ? piece(p) : ""}</button>`;
     }
-    const face = `<button class="kw-char" title="${esc(said.name)}">${KnightwiseFaces.figure(said.coach, said.pose || "explain")}</button>`;
+    const look = window.KWRig && KWRig.has(said.coach) ? KWRig.figure(said.coach, said.pose || "explain", `warm-${warm.i}`)
+      : KnightwiseFaces.figure(said.coach, said.pose || "explain");
+    const face = `<button class="kw-char" title="${esc(said.name)}">${look}</button>`;
     box.className = "kw-coach open";
     box.innerHTML = `${face}<div class="kw-box kw-warm" role="status">
       <div class="kw-head"><b>${esc(said.name)}</b><span>Warm-up · ${warm.i + 1} of ${warm.items.length}</span><button class="kw-x" title="Stop the warm-up">–</button></div>

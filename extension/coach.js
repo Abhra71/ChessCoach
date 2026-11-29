@@ -149,7 +149,8 @@
     panel.classList.toggle("open", !small);
     const st = k && k.steps[si];
     const pose = st ? (st.kind === "mine" ? "worried" : "explain") : maya.mood;
-    const char = `<button class="kw-char" title="Maya, game reviews">${KnightwiseFaces.figure("maya", pose)}</button>`;
+    const look = window.KWRig ? KWRig.figure("maya", pose, `review-${mi}-${si}`) : KnightwiseFaces.figure("maya", pose);
+    const char = `<button class="kw-char" title="Maya, game reviews">${look}</button>`;
     const broken = fallback ? `<p class="kw-broken">${escapeHtml(fallback)}</p>` : "";
     // the steps as chips, the one on show in two sentences, the rest on hover (22 Oct test: "so much written, old UI")
     const two = t => { const p = String(t).split(/(?<=[.!?])\s+/); return p.length > 2 ? p.slice(0, 2).join(" ") : t; };

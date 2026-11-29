@@ -163,3 +163,14 @@
 @media (max-width: 520px) { .kwb { gap: 10px; padding: 10px 12px; } .kwb-medal { width: 50px; height: 50px; } .kwb-name { font-size: 17px; } }
 @media (prefers-reduced-motion: reduce) { .kwb.in, .kwb.fill .kwb-coin, .kwb.gold .kwb-coin, .kwb.gold .kwb-star { animation: none !important; }
   .kwb.in { transform: translate(-50%, 0); } .kwb-medal { transform: none; } }
+
+/* the coaches from the owner's pictures (rig.js, 30 Nov 2026): a square stage scaled to the coach box; the coach
+   stands behind the box, head and shoulders above it, the rest hidden by it */
+.kw-rig { position: relative; width: 100%; height: 100%; }
+.kw-rig-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
+.kw-rig-body, .kw-rig-pivot { position: absolute; inset: 0; }
+.kw-rig-body { transform-origin: 0 0; }
+.kw-rig img { position: absolute; visibility: hidden; user-select: none; -webkit-user-drag: none; }
+.kw-coach .kw-char:has(.kw-rig) { z-index: 0; }
+.kw-coach .kw-box { position: relative; z-index: 1; }
+.kw-rig-face { width: 100%; height: 100%; object-fit: contain; display: block; }

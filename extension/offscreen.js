@@ -25,10 +25,14 @@ async function play(url, text, voice, slow) {
       const blob = await next;
       next = i + 1 < parts.length ? fetchOne(parts[i + 1]) : null;  // the next one is voiced while this one plays
       if (mine !== run) return;
+      // the coach's mouth for this sentence (mouth.js), sent to the page with it, so the face on chess.com talks along
+      let mouth = null;
+      try { mouth = await KWMouth.shapes(await blob.arrayBuffer()); } catch (e) { /* the voice plays anyway */ }
+      if (mine !== run) return;
       await new Promise(done => {
         const a = new Audio(URL.createObjectURL(blob));
         audio = a;
-        a.onplay = () => tell(true);
+        a.onplay = () => chrome.runtime.sendMessage({ type: "speaking", on: true, voice, ...(mouth || {}) }).catch(() => {});
         a.onended = a.onerror = done;
         a.play().catch(done);
       });

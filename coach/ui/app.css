@@ -1212,6 +1212,7 @@ a.pcard, a.pcard * { text-decoration: none; } a.pcard { color: inherit; } a.pcar
 .meet-card p { margin: 10px 0 0; line-height: 1.5; }
 .meet-face { flex: none; width: 96px; }
 .meet-face svg { width: 96px; height: auto; }
+.meet-face:has(.kw-rig) { width: 150px; height: 150px; }  /* the coaches from the owner's pictures, a little bigger here */
 .meet-note { margin-top: 14px; }
 .kw-name { color: inherit; text-decoration: none; }
 .kw-name:hover b { text-decoration: underline; }
@@ -1236,6 +1237,7 @@ a.pcard, a.pcard * { text-decoration: none; } a.pcard { color: inherit; } a.pcar
   background: linear-gradient(90deg, var(--club-hi), var(--club)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .club-who { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 14px; }
 .club-who > svg { width: 22px; height: 22px; border-radius: 50%; }
+.club-who > .kw-rig-face { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; background: #3a3631; }
 .club-x { background: none; border: 0; color: #b9b1a1; font-size: 22px; line-height: 1; cursor: pointer; padding: 2px 6px; align-self: flex-start; }
 .club-x:hover { color: #fff; }
 .club-acts { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
@@ -1251,13 +1253,4 @@ a.pcard, a.pcard * { text-decoration: none; } a.pcard { color: inherit; } a.pcar
 @media (prefers-reduced-motion: reduce) { .club-card, .club-card .crest, .club-shine { animation: none; } }
 .club-head { display: flex; align-items: center; gap: 14px; justify-content: flex-start; }
 .club-head .club-kind { margin-bottom: 2px; }
-
-/* the coaches from the owner's pictures (rig.js, 30 Nov 2026): a square stage scaled to the coach box */
-.kw-rig { position: relative; width: 100%; height: 100%; }
-.kw-rig-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
-.kw-rig-body, .kw-rig-pivot { position: absolute; inset: 0; }
-.kw-rig-body { transform-origin: 0 0; }
-.kw-rig img { position: absolute; visibility: hidden; user-select: none; -webkit-user-drag: none; }
-/* the coach stands behind the box: head and shoulders above it, the rest hidden by it */
-.kw-coach.kw-app .kw-char:has(.kw-rig) { z-index: 0; }
-.kw-coach.kw-app .kw-box { position: relative; z-index: 1; }
+.club-head .club-logo { height: 78px; width: auto; flex: none; }  /* the KNIGHT CLUB wordmark (owner, 30 Nov: not the crest) */
