@@ -139,7 +139,8 @@ Knightwise is made by one teenager and grows with its players. You can help with
 ## For players: install
 
 1. Get **Knightwise** from the [Microsoft Store](https://apps.microsoft.com/detail/9NKLGS6K72J2). Click **Get**: no installer, no Python, no admin rights, and Windows
-   doesn't block it, because the Store signs it.
+   doesn't block it, because the Store signs it. Or from a terminal, in one line: `winget install 9NKLGS6K72J2`
+   (the same Store app; it also shows up in UniGetUI).
 2. The app opens full screen on the welcome: type your chess.com username. The coach checks your newest games first (about a minute
    the first time; the rest follow in the background) and shows your review. From then on it lives as a knight icon by the clock and checks each new game
    by itself.
