@@ -118,7 +118,10 @@ Windows deletes on uninstall; a reinstall after years of use loses practice prog
 restore file" was never built. Plan (to confirm with the owner at the step boundary): keep the player's own progress
 (not caches) in Documents\Knightwise so it survives an uninstall and a reinstall picks it up, migrating existing data
 carefully; plus a Back up / Restore button (one file). Later: the optional own-Google-Drive sync
-(cross-platform-accounts plan), which also fits mobile. Until then: nobody uninstalls the owner's copy without a backup.
+(cross-platform-accounts plan), which also fits mobile. **Owner's rule (2 Dec): players already on 1.1 must be
+covered too:** a Store update keeps the package folder, so the first 1.2 start copies their existing progress to the
+safe place by itself (verify the copy, then use it; never delete the old one until it's verified), so an uninstall
+after updating keeps everything. Test it: install 1.1, build up progress, update to 1.2, uninstall, reinstall. Until then: nobody uninstalls the owner's copy without a backup.
 
 **1.1 list:** Claude and OpenAI keys back (tested); a backup and restore file; the local server accepts only
 Knightwise's own extension ID; master games (undecided); report the SentinelOne false positive; the trailer;
