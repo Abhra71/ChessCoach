@@ -32,12 +32,16 @@ top-level commentary without ever needing Google, while strong players never sit
   3. Day-one questions -> New / Club / Strong.
   4. Words that grow with you + tap-to-light + the missing words.
   5. Feel (VFX and life): club card animations, the gold pop-up redo, animated avatars, sounds (Rive, lottie-web,
-     PixiJS, Kenney/Freesound CC0).
+     PixiJS, Kenney/Freesound CC0), and **life in the app**: coaches that remember your moments, react, banter and
+     change over time.
   6. Analysis board in the PC app (chessground + chess.js, reusing mobile's).
   7. The Book (How to read chess -> notation -> commentary words).
   8. Hall of Champions + the World Championship chapter.
   9. Lichess. 10. Centaur (first to move after launch if time runs short).
-  11. Release: full checks, the owner's hand test as a New player, the Certification Kit, Store, README, portfolio.
+  11. **The "About and thanks" page:** every tool and asset credited (licences), plus the ChatGPT art credit.
+  12. **The peak detailing session:** one whole session only for small details that impress players and creators.
+  13. Release: full checks, the owner's hand test as a New player, the Certification Kit, Store, README, portfolio.
+  The 2.0 launch promotion and the Community page belong to the promotions chat.
   Done before 2.0: steps 1-3, new coaches, Home polish, quiet updates, acting ask box, feedback inbox, chess.com
   picture, level rating check, music fix, mobile's analysis board, film shot 1 + Knight Club shot.
 
