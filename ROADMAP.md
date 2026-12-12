@@ -15,8 +15,12 @@ top-level commentary without ever needing Google, while strong players never sit
   notation, ~100 commentary words, then a real World Championship game explained move by move.
 - **Strong players:** skip the basics, "I know this" with a 3-question check, a "talk to me like a chess player"
   setting.
-- 1.2 stays as planned (not split). 2.0 target: before the February deadline; if time runs short the Book's later
-  chapters grow after launch, but "How to read chess" ships in 2.0.
+- **Everything ships together as 2.0 (owner, 12 Dec):** no separate 1.2 or 1.3. 2.0 = all of the 1.2 work (quiet
+  updates, the ask box that acts, the feedback inbox, the uninstall-safe progress + migration from 1.1, the music
+  fix...) + Lichess (was 1.3) + the intro film (plays on the first start) + the beginner-to-pro journey above, which
+  is 2.0's hero feature. Target: before the February deadline (boards from 15 Feb); if time runs short the Book's
+  later chapters grow after launch, but "How to read chess" ships in 2.0. Until 2.0 is live, 1.1 players can still
+  lose their progress by uninstalling (the fix waits for 2.0).
 
 ## 30 Nov 2026: the new coaches everywhere, Home polish, first meetings (branch dev-0.6, START HERE)
 - **Done:** Maya and Viktor from the owner's pictures in the app, on chess.com (extension) and Meet your coaches
