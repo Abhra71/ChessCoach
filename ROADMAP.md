@@ -21,6 +21,25 @@ top-level commentary without ever needing Google, while strong players never sit
   is 2.0's hero feature. Target: before the February deadline (boards from 15 Feb); if time runs short the Book's
   later chapters grow after launch, but "How to read chess" ships in 2.0. Until 2.0 is live, 1.1 players can still
   lose their progress by uninstalling (the fix waits for 2.0).
+- **2.0 build order (owner, 12 Dec).** Always on: elite, reliable, well-known open-source tools (docs/TOOLS.md),
+  each installed at its phase after asking; the checking tools (pytest, Ruff, Playwright UI check, CodeQL, fair-play
+  audit, then axe-core, the overlap rule, Dependabot) run on every batch; the Windows App Certification Kit checks
+  the package before the Store submission so it isn't rejected.
+  0. **The intro film (on top, the current work):** shots 2-12 + after-the-white A-E, render day (Modal +
+     RenderBoost), sound, music, subtitles; plays on the first start (Skip, mute).
+  1. Safe progress on uninstall + moving 1.1 players' progress.
+  2. Merge the 27 Nov bug hunt + fair-play audit branch.
+  3. Day-one questions -> New / Club / Strong.
+  4. Words that grow with you + tap-to-light + the missing words.
+  5. Feel (VFX and life): club card animations, the gold pop-up redo, animated avatars, sounds (Rive, lottie-web,
+     PixiJS, Kenney/Freesound CC0).
+  6. Analysis board in the PC app (chessground + chess.js, reusing mobile's).
+  7. The Book (How to read chess -> notation -> commentary words).
+  8. Hall of Champions + the World Championship chapter.
+  9. Lichess. 10. Centaur (first to move after launch if time runs short).
+  11. Release: full checks, the owner's hand test as a New player, the Certification Kit, Store, README, portfolio.
+  Done before 2.0: steps 1-3, new coaches, Home polish, quiet updates, acting ask box, feedback inbox, chess.com
+  picture, level rating check, music fix, mobile's analysis board, film shot 1 + Knight Club shot.
 
 ## 30 Nov 2026: the new coaches everywhere, Home polish, first meetings (branch dev-0.6, START HERE)
 - **Done:** Maya and Viktor from the owner's pictures in the app, on chess.com (extension) and Meet your coaches
