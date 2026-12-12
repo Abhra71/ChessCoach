@@ -1,5 +1,23 @@
 # Knightwise: where we are and what comes next
 
+## 12 Dec 2026: Knightwise 2.0 decided, "from your first move to the World Championship" (owner)
+The biggest update the app will ever get. The owner (about a year of casual play) watched the World Championship
+final and couldn't follow "c-file", "d-file" or notation; Knightwise must take anyone from zero to understanding
+top-level commentary without ever needing Google, while strong players never sit through basics.
+- **Day one:** Maya's welcome asks three questions (how long you've played; "do you know what Nf3 means?"; your
+  rating, if you know it) -> **New / Club / Strong**. The answers only set the start: real games re-check it and
+  the level ladder adjusts.
+- **Words grow with you:** coach sentences in a plain and a chess-words version; a word (file, rank, c-file,
+  half-open, outpost...) appears only after its lesson; tap a word and it lights up on the board (the whole column,
+  the square). Gaps found today: `coach/elite.py` says "half-open c-file" and "...b5" unexplained; `coach/words.py`
+  has no File, Rank or Half-open file.
+- **The Book from zero** (Viktor's burnt notebook, with VFX): "How to read chess" (files a-h, ranks 1-8, squares),
+  notation, ~100 commentary words, then a real World Championship game explained move by move.
+- **Strong players:** skip the basics, "I know this" with a 3-question check, a "talk to me like a chess player"
+  setting.
+- 1.2 stays as planned (not split). 2.0 target: before the February deadline; if time runs short the Book's later
+  chapters grow after launch, but "How to read chess" ships in 2.0.
+
 ## 30 Nov 2026: the new coaches everywhere, Home polish, first meetings (branch dev-0.6, START HERE)
 - **Done:** Maya and Viktor from the owner's pictures in the app, on chess.com (extension) and Meet your coaches
   (tools/make_coach_rig.py, extension/rig.js + mouth.js). The new faces in the ask bars, Settings, the club cards.
